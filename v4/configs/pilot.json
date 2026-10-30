@@ -1,0 +1,20 @@
+{
+  "profile": "pilot",
+  "seed": 20261030,
+  "pfa": 0.0001,
+  "rounds": 5,
+  "calls_min": 4,
+  "target_interval_ms": 15,
+  "bank_frames": {"128": 64, "256": 64, "512": 32, "1024": 16},
+  "duration_s": 10,
+  "warmup_s": 3,
+  "boundary_repeats": 3,
+  "host_audit_s": 5,
+  "loads": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024],
+  "functional_frames": 40,
+  "confirm_rounds": 30,
+  "confirm_duration_s": 60,
+  "confirm_functional_frames": 200,
+  "confirm_seed": 20261101,
+  "max_trials_per_stage": 40
+}

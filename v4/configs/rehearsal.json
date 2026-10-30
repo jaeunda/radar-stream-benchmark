@@ -1,0 +1,21 @@
+{
+  "profile": "pilot",
+  "rehearsal": true,
+  "seed": 7,
+  "pfa": 0.0001,
+  "rounds": 3,
+  "calls_min": 2,
+  "target_interval_ms": 2,
+  "bank_frames": {"128": 3, "256": 3, "512": 2, "1024": 1},
+  "duration_s": 0.4,
+  "warmup_s": 0.1,
+  "boundary_repeats": 3,
+  "host_audit_s": 0.2,
+  "loads": [1, 2, 4, 8, 16, 32],
+  "functional_frames": 3,
+  "confirm_rounds": 3,
+  "confirm_duration_s": 0.4,
+  "confirm_functional_frames": 4,
+  "confirm_seed": 11,
+  "max_trials_per_stage": 40
+}

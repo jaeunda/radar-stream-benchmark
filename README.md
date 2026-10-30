@@ -86,6 +86,14 @@ only. The notebook pins experiment source separately from the notebook revision,
 experiment. See the [reproduction protocol](docs/reproduction.md) for the evidence
 layout, local execution, and limitations.
 
+### Close the experiment (v4)
+
+The [v4 notebook](notebooks/radar_stream_validation_v4.ipynb) runs the whole design from
+one file: pilot, reviewed freeze, three independent confirmation sessions on the same GPU
+model, verdicts, audit, figures and final evidence. Run all once per runtime; a ledger in
+Google Drive picks the next stage. See [v4 guide](docs/validation-v4.md). V1–v3 notebooks
+and their evidence are unchanged, and v4 lives in its own [`v4/`](v4) source tree.
+
 ## Results
 
 No GPU timings, capacity estimates, or hypothesis verdicts have been measured.
