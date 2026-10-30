@@ -59,4 +59,4 @@ pending actual device execution.
 
 ## Measured CUDA pilot, 2026-10-30
 
-[Full analysis](analysis/cuda-pilot-20261030.md): Tesla T4, one pilot runtime, B0 304 versus B4 676 streams (2.224×). Intermediate capacities fall to 301, 295 and 255 before overlap raises capacity. Session-level H1–H4 criteria are met; the main three-session confirmation remains pending.
+[Full analysis](analysis/v4-t4-20261030.md): Tesla T4, one pilot runtime, B0 304 versus B4 676 streams (2.224×). Intermediate capacities fall to 301, 295 and 255 before overlap raises capacity. Session-level H1–H4 criteria are met; the main three-session confirmation remains pending.

@@ -8,10 +8,11 @@ The input is a prepared linear power map; the output is a candidate list availab
 
 [![Detection pipeline: three local-sum algorithms produce identical flags; two return paths produce the same ordered host list.](docs/assets/diagrams/pipeline.png)](docs/assets/diagrams/pipeline.svg)
 
-V2 adds Direct/Shared Tile/SAT64, stable candidate compaction, preallocated pinned
-stream slots, replay and experiment runners. CPU checks pass and all CUDA targets compile/link with CUDA 13.0.88; the new
-paths passed the recorded T4 CTest suites in the [v3 analysis](docs/analysis/v3-t4-20261030.md). Full v2 completion also requires
-the remaining experiments and three same-model GPU sessions. See [v2 status](docs/validation-v2.md).
+The **v4 Tesla T4 experiment** measures **676 input streams versus 304 for the baseline
+(2.224×)** with identical detection outputs. Local optimizations alone reduce capacity;
+overlapping frames recovers and increases it. Read the [v4 results report](docs/analysis/v4-t4-20261030.md)
+and browse the [original evidence](results/validation-v4-t4-20261030/README.md).
+The saved run is a pilot; the three-session confirmation requirement remains open.
 
 ## Hypothesis
 
@@ -94,17 +95,54 @@ model, verdicts, audit, figures and final evidence. Run all once per runtime; a 
 Google Drive picks the next stage. See the [v4 guide](docs/validation-v4.md). V1–v3
 notebooks carry their own source and their evidence is unchanged.
 
-## Results
+## V4 results: from correct detections to higher capacity
 
-The [2026-10-30 Tesla T4 pilot](docs/analysis/cuda-pilot-20261030.md) measures a capacity increase from **304 to 676 streams (2.224×)**. H1–H4 meet their pilot criteria; three independent confirmation sessions remain outstanding. [Original figures and evidence](results/cuda-20261030/README.md) are attached. Intermediate stages reduce capacity, so the report distinguishes local timing improvements from sustained throughput.
-[Analysis of the saved 2026-10-30 Colab run](docs/analysis/colab-20261030.md) confirms
-zero CPU scene mismatches and identifies missing positive coverage in the original
-CUDA tests. [V2 implementation and experiments](docs/validation-v2.md) repairs that gap and
-provides a [separate standalone notebook](notebooks/radar_stream_validation_v2.ipynb).
-The [v3 T4 analysis](docs/analysis/v3-t4-20261030.md) records 8/8 CTest passes, independently verifies the CPU smoke output, and includes all six figure sets with a comparison against the initial design. Functional CUDA replay and GPU performance experiments remain outstanding.
-[Experiment records](docs/results.md) distinguish correctness evidence from performance
-results. Figures will be generated from measured files, accompanied by source hashes,
-sample counts, units, and GPU/session identifiers.
+**Tesla T4 · 256 × 256 power maps · 20 Hz per input stream · 10 ms deadline.**
+A passing load must also keep misses, drops and failures within 1% of all scheduled frames.
+The [v4 report](docs/analysis/v4-t4-20261030.md) follows the complete chain of comparisons.
 
-The scope is synthetic power maps and a fixed CA-CFAR contract. Physical sensor capture,
-FFT, tracking, and vehicle control are outside the measured boundary.
+### 1. Preserve the detection contract
+
+![V4 correctness: zero mismatches by case and implementation, with positive candidate coverage](results/validation-v4-t4-20261030/figures/s02-correctness.png)
+
+All **3,700 correctness rows** have zero sum, flag and ordered-list mismatches.
+This establishes implementation agreement before comparing performance.
+
+### 2. Find where reuse pays for itself
+
+![V4 local-sum cost at 256 squared and 512 squared across outer radii](results/validation-v4-t4-20261030/figures/fig06_local_sum.png)
+
+At 512² and radius 18, SAT64 reduces full preparation-plus-detection time by **62.38%**
+in the paired comparison. Small radii favor Direct or Shared: reuse has an application boundary.
+The report also covers block shape and candidate-return density.
+
+### 3. Check the whole pipeline
+
+![V4 capacity by optimization stage: 304, 301, 295, 255, then 676 streams](results/validation-v4-t4-20261030/figures/fig10_ablation.png)
+
+B0→B1→B2→B3 capacity falls **304→301→295→255** despite local timing gains.
+B4 adds four streams and reaches **676**. Faster isolated operations do not guarantee higher capacity.
+
+![V4 one-stream and two-stream GPU timelines with transfer, detection and return stages](results/validation-v4-t4-20261030/figures/fig08_overlap.png)
+
+With the algorithm and output path fixed, two streams support **648 versus 255 (2.541×)**.
+The timelines show concurrency; their overlap fraction is a different metric from capacity or latency.
+
+### 4. Locate the real-time boundary
+
+![V4 completed-frame p95 and all-scheduled miss rate versus input stream count](results/validation-v4-t4-20261030/figures/fig09_capacity.png)
+
+At 676 streams, B4's three repeats have p95 **0.6524–0.7002 ms** and miss rates
+**0.7182–0.9283%**. At 677, one repeat exceeds the miss limit at **1.1337%**.
+The all-scheduled miss criterion sets this observed boundary even while completed-frame p95 stays below 10 ms.
+
+H1–H4 meet their session-level criteria, and the measured B4/B0 ratio exceeds the numerical
+1.5× target. The main hypothesis still requires three independent same-model confirmation sessions.
+The scope is synthetic prepared power maps; sensor capture, FFT, tracking and control are outside the measured boundary.
+
+### Evidence and earlier validation
+
+- [V4 original figures, tables and verification](results/validation-v4-t4-20261030/README.md): 35 PNG, 35 SVG and 10 supplied PDF files, preserved without regeneration.
+- [V4 English analysis](docs/analysis/v4-t4-20261030.md): conditions, paired statistics, regressions and hypothesis verdicts.
+- [V3 T4 validation](docs/analysis/v3-t4-20261030.md): correctness and visualization evidence preceding the performance run.
+- [Earlier Colab analysis](docs/analysis/colab-20261030.md) and [experiment records](docs/results.md).

@@ -2,7 +2,7 @@
 
 ## Attached validation evidence
 
-- [CUDA pilot, Tesla T4, 2026-10-30](cuda-20261030/README.md): original visual artifacts, measured timings, capacity and session-level verdicts; confirmation remains open.
+- [V4 CUDA performance pilot, Tesla T4, 2026-10-30](validation-v4-t4-20261030/README.md): original visual artifacts, measured timings, capacity and session-level verdicts; confirmation remains open.
 
 - [V3 Tesla T4, 2026-10-30](validation-v3-t4-20261030/README.md): original ZIP,
   six PNG/SVG figure sets with plotted data, source metadata and a reproducible
