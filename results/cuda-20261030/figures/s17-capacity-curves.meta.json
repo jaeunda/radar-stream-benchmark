@@ -1,0 +1,16 @@
+{
+  "name": "s17-capacity-curves",
+  "caption": "Latency and misses for each stage.",
+  "scope": "every executed trial; × marks a failed trial",
+  "sample_count": 199,
+  "sources": [
+    {
+      "path": "stages.json",
+      "sha256": "009cbd29775d0ffed8afc267d6fe47848dd6de58c2e824418b7b0f779ea4d3c7"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

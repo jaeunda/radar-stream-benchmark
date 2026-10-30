@@ -1,0 +1,1 @@
+pfa-t1-0.001 (60); pfa-t1-0.0001 (8); pfa-t4-0.001 (45); pfa-t4-0.0001 (4); pfa-t8-0.001 (51); pfa-t8-0.0001 (5); pfa-t16-0.001 (40); pfa-t16-0.0001 (7); pd-snr0 (6); pd-snr5 (10); pd-snr10 (6); pd-snr15 (11); pd-snr20 (4); pd-snr25 (8); multi-isolated (6); near-training (6); near-guard (11); border-excluded (3); hetero-step (9); hetero-target (11); pilot  Tesla T4

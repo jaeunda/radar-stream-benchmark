@@ -1,0 +1,1 @@
+3; 6; 10; 18; Outer radius r, 256²; $\mathdefault{10^{-1}}$; Total detection GPU time (ms); Direct; Shared; SAT64 (full preparation); 3; 6; 10; 18; Outer radius r, 512²; $\mathdefault{10^{-1}}$; Total detection GPU time (ms); Direct; Shared; SAT64 (full preparation); pilot  Tesla T4

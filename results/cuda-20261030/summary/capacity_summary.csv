@@ -1,0 +1,9 @@
+stage,status,value,alias_of,host_replay_limited_near_boundary,algorithm,bx,by,output,streams
+B3,maximum_tested_pass,255,,False,shared,32,8,compact,1
+B0,maximum_tested_pass,304,,False,direct,16,16,flags_cpu,1
+B1,maximum_tested_pass,301,,False,direct,32,8,flags_cpu,1
+B2,maximum_tested_pass,295,,False,shared,32,8,flags_cpu,1
+S1,maximum_tested_pass,255,B3,False,shared,32,8,compact,1
+S2,maximum_tested_pass,648,,False,shared,32,8,compact,2
+S4,maximum_tested_pass,676,,False,shared,32,8,compact,4
+B4,maximum_tested_pass,676,S4,False,shared,32,8,compact,4

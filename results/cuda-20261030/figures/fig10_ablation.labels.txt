@@ -1,0 +1,1 @@
+B0; B1; B2; B3; B4; 0; 100; 200; 300; 400; 500; 600; 700; M* (streams), bars per session; 304; 301; 295; 255; 676; Hatched bars: boundary not closed; the value is a bound; pilot  Tesla T4

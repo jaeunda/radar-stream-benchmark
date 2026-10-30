@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "9a8ea697f6f72ffcd4a3a0b445996f186b914818c25a50a9831a616d298584f3",
+  "members": 775,
+  "crc_valid": true,
+  "extracted_files_byte_identical": true,
+  "correctness_rows": 3700,
+  "mismatches": {
+    "sum_mismatches": 0,
+    "flag_mismatches": 0,
+    "list_mismatches": 0
+  }
+}

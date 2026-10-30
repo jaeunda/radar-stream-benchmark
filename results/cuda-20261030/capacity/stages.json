@@ -1,0 +1,162 @@
+{
+  "B3": {
+    "config": {
+      "size": 256,
+      "training": 4,
+      "algorithm": "shared",
+      "bx": 32,
+      "by": 8,
+      "padding": 0,
+      "output": "compact",
+      "streams": 1
+    },
+    "capacity": {
+      "status": "maximum_tested_pass",
+      "value": 255,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "alias_of": null
+  },
+  "B0": {
+    "config": {
+      "size": 256,
+      "training": 4,
+      "algorithm": "direct",
+      "bx": 16,
+      "by": 16,
+      "padding": 0,
+      "output": "flags_cpu",
+      "streams": 1
+    },
+    "capacity": {
+      "status": "maximum_tested_pass",
+      "value": 304,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "alias_of": null
+  },
+  "B1": {
+    "config": {
+      "size": 256,
+      "training": 4,
+      "algorithm": "direct",
+      "bx": 32,
+      "by": 8,
+      "padding": 0,
+      "output": "flags_cpu",
+      "streams": 1
+    },
+    "capacity": {
+      "status": "maximum_tested_pass",
+      "value": 301,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "alias_of": null
+  },
+  "B2": {
+    "config": {
+      "size": 256,
+      "training": 4,
+      "algorithm": "shared",
+      "bx": 32,
+      "by": 8,
+      "padding": 0,
+      "output": "flags_cpu",
+      "streams": 1
+    },
+    "capacity": {
+      "status": "maximum_tested_pass",
+      "value": 295,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "alias_of": null
+  },
+  "S1": {
+    "config": {
+      "size": 256,
+      "training": 4,
+      "algorithm": "shared",
+      "bx": 32,
+      "by": 8,
+      "padding": 0,
+      "output": "compact",
+      "streams": 1
+    },
+    "capacity": {
+      "status": "maximum_tested_pass",
+      "value": 255,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "alias_of": "B3"
+  },
+  "S2": {
+    "config": {
+      "size": 256,
+      "training": 4,
+      "algorithm": "shared",
+      "bx": 32,
+      "by": 8,
+      "padding": 0,
+      "output": "compact",
+      "streams": 2
+    },
+    "capacity": {
+      "status": "maximum_tested_pass",
+      "value": 648,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "alias_of": null
+  },
+  "S4": {
+    "config": {
+      "size": 256,
+      "training": 4,
+      "algorithm": "shared",
+      "bx": 32,
+      "by": 8,
+      "padding": 0,
+      "output": "compact",
+      "streams": 4
+    },
+    "capacity": {
+      "status": "maximum_tested_pass",
+      "value": 676,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "alias_of": null
+  },
+  "B4": {
+    "config": {
+      "size": 256,
+      "training": 4,
+      "algorithm": "shared",
+      "bx": 32,
+      "by": 8,
+      "padding": 0,
+      "output": "compact",
+      "streams": 4
+    },
+    "capacity": {
+      "status": "maximum_tested_pass",
+      "value": 676,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "alias_of": "S4"
+  }
+}

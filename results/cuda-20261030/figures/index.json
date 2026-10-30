@@ -1,0 +1,57 @@
+{
+  "figures": [
+    {
+      "name": "fig01_scene",
+      "caption": "One retained scene; dashed box is the valid CUT region."
+    },
+    {
+      "name": "fig02_pfa",
+      "caption": "Measured against design Pfa for each radius."
+    },
+    {
+      "name": "fig03_pd",
+      "caption": "Pd by SNR with near-target and step-background cases."
+    },
+    {
+      "name": "fig04_baseline_stages",
+      "caption": "Event-clock stages of B0; Host wait is not included."
+    },
+    {
+      "name": "fig05_blocks",
+      "caption": "Direct detection time by equal-thread block shape."
+    },
+    {
+      "name": "fig06_local_sum",
+      "caption": "Observed points only; crossing intervals are read between tested radii."
+    },
+    {
+      "name": "fig07_compaction",
+      "caption": "Includes count round trip and CPU list construction."
+    },
+    {
+      "name": "fig08_overlap",
+      "caption": "Measured intervals; Host waits are not on this clock."
+    },
+    {
+      "name": "fig09_capacity",
+      "caption": "Latency and miss rate for each tested load."
+    },
+    {
+      "name": "fig10_ablation",
+      "caption": "B0–B4 capacity per session."
+    },
+    {
+      "name": "s23-gpu-telemetry",
+      "caption": "GPU state across the session."
+    },
+    {
+      "name": "s24-verdicts",
+      "caption": "Every hypothesis against its criterion."
+    },
+    {
+      "name": "s25-capacity-by-session",
+      "caption": "Capacity agreement between sessions."
+    }
+  ],
+  "missing": []
+}

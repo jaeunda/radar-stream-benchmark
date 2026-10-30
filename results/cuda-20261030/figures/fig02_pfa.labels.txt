@@ -1,0 +1,1 @@
+$\mathdefault{10^{-4}}$; $\mathdefault{10^{-3}}$; Design Pfa (points offset for legibility); $\mathdefault{10^{-4}}$; $\mathdefault{10^{-3}}$; Measured Pfa, frame bootstrap 95% CI; Design value (y = x); Continuous; Quantized; pilot  Tesla T4

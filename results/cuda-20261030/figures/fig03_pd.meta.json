@@ -1,0 +1,16 @@
+{
+  "name": "fig03_pd",
+  "caption": "Pd by SNR with near-target and step-background cases.",
+  "scope": "independent frames",
+  "sample_count": 40,
+  "sources": [
+    {
+      "path": "pd.csv",
+      "sha256": "08f3990e7e2ddbb79043ed98ca04871c000581319abc0de42def7654f8dd0d1c"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

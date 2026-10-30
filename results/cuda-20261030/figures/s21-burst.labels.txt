@@ -1,0 +1,1 @@
+$\mathdefault{2^{2}}$; $\mathdefault{2^{3}}$; $\mathdefault{2^{4}}$; $\mathdefault{2^{5}}$; $\mathdefault{2^{6}}$; $\mathdefault{2^{7}}$; $\mathdefault{2^{8}}$; $\mathdefault{2^{9}}$; Simultaneous streams M; $\mathdefault{10^{0}}$; $\mathdefault{10^{1}}$; Completed-frame p95 (ms); B0, burst p95; B4, burst p95; 10 ms deadline; pilot  Tesla T4

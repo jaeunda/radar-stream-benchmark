@@ -96,7 +96,7 @@ notebooks carry their own source and their evidence is unchanged.
 
 ## Results
 
-No GPU timings, capacity estimates, or hypothesis verdicts have been measured.
+The [2026-10-30 Tesla T4 pilot](docs/analysis/cuda-pilot-20261030.md) measures a capacity increase from **304 to 676 streams (2.224×)**. H1–H4 meet their pilot criteria; three independent confirmation sessions remain outstanding. [Original figures and evidence](results/cuda-20261030/README.md) are attached. Intermediate stages reduce capacity, so the report distinguishes local timing improvements from sustained throughput.
 [Analysis of the saved 2026-10-30 Colab run](docs/analysis/colab-20261030.md) confirms
 zero CPU scene mismatches and identifies missing positive coverage in the original
 CUDA tests. [V2 implementation and experiments](docs/validation-v2.md) repairs that gap and

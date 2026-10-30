@@ -1,0 +1,1 @@
+0; 5; 10; 15; 20; 25; Injected SNR (dB); 0.0; 0.2; 0.4; 0.6; 0.8; 1.0; Exact-bin detection probability (Wilson 95% CI); near-training; near-guard; hetero-target; Single target, continuous; Single target, quantized; pilot  Tesla T4

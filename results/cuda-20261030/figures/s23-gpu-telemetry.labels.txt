@@ -1,0 +1,1 @@
+0; 5; 10; 15; 20; 25; 30; 35; Suite boundary; 400; 600; 800; 1000; 1200; 1400; 1600; SM clock (MHz); 0; 5; 10; 15; 20; 25; 30; 35; Suite boundary; 45; 50; 55; 60; 65; 70; Temperature (°C); 0; 5; 10; 15; 20; 25; 30; 35; Suite boundary; 10; 15; 20; 25; 30; 35; 40; 45; Power (W); pilot  Tesla T4

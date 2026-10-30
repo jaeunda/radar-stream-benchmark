@@ -1,0 +1,368 @@
+{
+  "verdicts": {
+    "H1": {
+      "status": "supported",
+      "rounds": 5,
+      "median_reduction": 0.19780818467536154,
+      "speedup": 1.2465846458372436,
+      "ci95": [
+        0.16264399140634367,
+        0.24458626580116172
+      ]
+    },
+    "H2_large_radius": {
+      "status": "supported",
+      "rounds": 5,
+      "median_reduction": 0.6237881064361888,
+      "speedup": 2.6580765178025527,
+      "ci95": [
+        0.6211414508954312,
+        0.6311058820146505
+      ]
+    },
+    "H2_ratio_trend": {
+      "status": "supported",
+      "ratio_r3": 5.0348493870889115,
+      "ratio_r18": 0.37621189356381124,
+      "ci95_ratio_change": [
+        -4.694297438288735,
+        -4.584045072758999
+      ],
+      "rounds": 5
+    },
+    "H3": {
+      "status": "supported",
+      "rounds": 5,
+      "median_reduction": 0.16380074171872483,
+      "speedup": 1.1958872124036573,
+      "ci95": [
+        0.025002101143021926,
+        0.27664508862624126
+      ]
+    },
+    "H4": {
+      "status": "supported",
+      "ratio": 2.541176470588235,
+      "lower_bound": false,
+      "base": 255,
+      "candidate": 648
+    },
+    "H4_S4": {
+      "status": "supported",
+      "ratio": 2.6509803921568627,
+      "lower_bound": false,
+      "base": 255,
+      "candidate": 676
+    },
+    "H-main": {
+      "status": "supported",
+      "ratio": 2.223684210526316,
+      "lower_bound": false,
+      "base": 304,
+      "candidate": 676
+    }
+  },
+  "capacity": {
+    "B3": {
+      "status": "maximum_tested_pass",
+      "value": 255,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "B0": {
+      "status": "maximum_tested_pass",
+      "value": 304,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "B1": {
+      "status": "maximum_tested_pass",
+      "value": 301,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "B2": {
+      "status": "maximum_tested_pass",
+      "value": 295,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "S1": {
+      "status": "maximum_tested_pass",
+      "value": 255,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "S2": {
+      "status": "maximum_tested_pass",
+      "value": 648,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "S4": {
+      "status": "maximum_tested_pass",
+      "value": 676,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    },
+    "B4": {
+      "status": "maximum_tested_pass",
+      "value": 676,
+      "nonmonotonic": false,
+      "host_replay_limited_near_boundary": false,
+      "boundary_closed": true
+    }
+  },
+  "crossings": [
+    {
+      "size": 128,
+      "points": [
+        {
+          "radius": 3,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.00981466,
+            "shared": 0.00977372,
+            "sat64": 0.0277799
+          }
+        },
+        {
+          "radius": 6,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.0136012,
+            "shared": 0.0128375,
+            "sat64": 0.0268856
+          }
+        },
+        {
+          "radius": 10,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.0215232,
+            "shared": 0.0198409,
+            "sat64": 0.027102
+          }
+        },
+        {
+          "radius": 18,
+          "fastest": "sat64",
+          "medians_ms": {
+            "direct": 0.0491106,
+            "shared": 0.0416383,
+            "sat64": 0.0265401
+          }
+        }
+      ],
+      "crossing_intervals": [
+        [
+          10,
+          18
+        ]
+      ]
+    },
+    {
+      "size": 256,
+      "points": [
+        {
+          "radius": 3,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.0141937,
+            "shared": 0.0140242,
+            "sat64": 0.0578586
+          }
+        },
+        {
+          "radius": 6,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.0255757,
+            "shared": 0.0247353,
+            "sat64": 0.0576052
+          }
+        },
+        {
+          "radius": 10,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.0435185,
+            "shared": 0.0430329,
+            "sat64": 0.0556304
+          }
+        },
+        {
+          "radius": 18,
+          "fastest": "sat64",
+          "medians_ms": {
+            "direct": 0.117407,
+            "shared": 0.104035,
+            "sat64": 0.0549605
+          }
+        }
+      ],
+      "crossing_intervals": [
+        [
+          10,
+          18
+        ]
+      ]
+    },
+    {
+      "size": 512,
+      "points": [
+        {
+          "radius": 3,
+          "fastest": "direct",
+          "medians_ms": {
+            "direct": 0.0324109,
+            "shared": 0.0337699,
+            "sat64": 0.161394
+          }
+        },
+        {
+          "radius": 6,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.0685688,
+            "shared": 0.068323,
+            "sat64": 0.160531
+          }
+        },
+        {
+          "radius": 10,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.144145,
+            "shared": 0.140756,
+            "sat64": 0.158063
+          }
+        },
+        {
+          "radius": 18,
+          "fastest": "sat64",
+          "medians_ms": {
+            "direct": 0.409241,
+            "shared": 0.373772,
+            "sat64": 0.153948
+          }
+        }
+      ],
+      "crossing_intervals": [
+        [
+          3,
+          6
+        ],
+        [
+          10,
+          18
+        ]
+      ]
+    },
+    {
+      "size": 1024,
+      "points": [
+        {
+          "radius": 3,
+          "fastest": "direct",
+          "medians_ms": {
+            "direct": 0.100042,
+            "shared": 0.104182,
+            "sat64": 0.607772
+          }
+        },
+        {
+          "radius": 6,
+          "fastest": "direct",
+          "medians_ms": {
+            "direct": 0.237258,
+            "shared": 0.241829,
+            "sat64": 0.610339
+          }
+        },
+        {
+          "radius": 10,
+          "fastest": "shared",
+          "medians_ms": {
+            "direct": 0.545399,
+            "shared": 0.537945,
+            "sat64": 0.601341
+          }
+        },
+        {
+          "radius": 18,
+          "fastest": "sat64",
+          "medians_ms": {
+            "direct": 1.64885,
+            "shared": 1.49409,
+            "sat64": 0.592614
+          }
+        }
+      ],
+      "crossing_intervals": [
+        [
+          6,
+          10
+        ],
+        [
+          10,
+          18
+        ]
+      ]
+    }
+  ],
+  "overlap": {
+    "burst-s1.csv": {
+      "frames": 160,
+      "busy_ms": 23.50999999999749,
+      "overlapped_ms": 0.0,
+      "overlap_fraction": 0.0
+    },
+    "burst-s2.csv": {
+      "frames": 160,
+      "busy_ms": 17.52000000000271,
+      "overlapped_ms": 11.170000000000982,
+      "overlap_fraction": 0.6375570776255283
+    },
+    "burst-s4.csv": {
+      "frames": 160,
+      "busy_ms": 14.279999999996562,
+      "overlapped_ms": 10.549999999999727,
+      "overlap_fraction": 0.7387955182074417
+    },
+    "staggered-s1.csv": {
+      "frames": 9167,
+      "busy_ms": 764.6000000000013,
+      "overlapped_ms": 0.0,
+      "overlap_fraction": 0.0
+    },
+    "staggered-s2.csv": {
+      "frames": 12851,
+      "busy_ms": 977.3000000000206,
+      "overlapped_ms": 556.8799999999787,
+      "overlap_fraction": 0.569814795866128
+    },
+    "staggered-s4.csv": {
+      "frames": 12898,
+      "busy_ms": 959.1300000000106,
+      "overlapped_ms": 482.85999999991463,
+      "overlap_fraction": 0.5034354050023556
+    }
+  },
+  "bottleneck": {
+    "stage": "return",
+    "gpu_stage_medians_ms": {
+      "h2d": 0.0186251,
+      "detection": 0.0238919,
+      "return": 0.037896
+    },
+    "scope": "B4 path, one stream, paired-round Event intervals"
+  }
+}

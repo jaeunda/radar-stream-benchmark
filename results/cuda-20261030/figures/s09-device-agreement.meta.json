@@ -1,0 +1,16 @@
+{
+  "name": "s09-device-agreement",
+  "caption": "All device paths on all functional frames.",
+  "scope": "frames where any device path disagreed with the reference",
+  "sample_count": 40,
+  "sources": [
+    {
+      "path": "cuda-paths.csv",
+      "sha256": "7df2eb3d8a13b78b8204f60b8cddf5aa5dc03076859be5b6591eab3a5a38dfed"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

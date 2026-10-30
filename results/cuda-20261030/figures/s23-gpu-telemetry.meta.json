@@ -1,0 +1,16 @@
+{
+  "name": "s23-gpu-telemetry",
+  "caption": "GPU state across the session.",
+  "scope": "read between suites, not during timing",
+  "sample_count": 36,
+  "sources": [
+    {
+      "path": "telemetry.csv",
+      "sha256": "0fc9ca8b3dbadc8bfa43c1e9c890a342d9e27daeb2b758e8c464720136fcb634"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

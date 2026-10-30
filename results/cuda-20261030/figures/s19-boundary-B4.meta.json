@@ -1,0 +1,20 @@
+{
+  "name": "s19-boundary-B4",
+  "caption": "Inside the boundary: CDF, backlog over time, queue.",
+  "scope": "last repeat at the pass load and next load",
+  "sample_count": 2,
+  "sources": [
+    {
+      "path": "S4-m676-r2.csv.gz",
+      "sha256": "b36780ac1d9c6a838c2abe9bfdedfb1b6af751d99efa45bff8a6293f562bd9a7"
+    },
+    {
+      "path": "S4-m677-r2.csv.gz",
+      "sha256": "b6033466252117399b2953eda935e09501d7715a479a5e7bca70a972e427872a"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

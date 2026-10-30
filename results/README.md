@@ -2,6 +2,8 @@
 
 ## Attached validation evidence
 
+- [CUDA pilot, Tesla T4, 2026-10-30](cuda-20261030/README.md): original visual artifacts, measured timings, capacity and session-level verdicts; confirmation remains open.
+
 - [V3 Tesla T4, 2026-10-30](validation-v3-t4-20261030/README.md): original ZIP,
   six PNG/SVG figure sets with plotted data, source metadata and a reproducible
   verification record. Correctness and visualization validation; no performance measurements.
@@ -18,4 +20,4 @@ The current smoke runner emits `scene.bin`, `config.json`, `reference.csv`,
 A failed check returns nonzero and does not produce a passed manifest.
 
 A v4 campaign adds paired rounds, stage intervals, per-frame cohorts, capacity boundaries,
-statistical summaries, figures and `closure.json`. No such dataset exists yet.
+statistical summaries, figures and `closure.json`. A single pilot dataset is now attached; the three-session confirmation campaign remains open.

@@ -1,0 +1,238 @@
+{
+  "stage": "pilot",
+  "profile": "pilot",
+  "status": "complete",
+  "started": "2026-10-30T15:21:47.683561+00:00",
+  "finished": "2026-10-30T17:25:47.614317+00:00",
+  "runtimes": [
+    "533f349ef421"
+  ],
+  "gpu_model": "Tesla T4",
+  "backend": "cuda",
+  "performance_valid": true,
+  "source_tree_sha256": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861",
+  "session_seed": 20261030,
+  "plan_sha256": "172830d6fd60f5a3f8513913f29d7322f3392747912593acaaee93ef5619011b",
+  "environment": [
+    {
+      "runtime": "533f349ef421",
+      "utc": "2026-10-30T15:22:19.497287+00:00",
+      "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "cpu_count": 2,
+      "device": {
+        "backend": "cuda",
+        "name": "Tesla T4",
+        "compute_capability": "7.5",
+        "multiprocessors": 40,
+        "total_memory_bytes": 15637086208,
+        "shared_per_block_bytes": 49152,
+        "shared_per_sm_bytes": 65536,
+        "max_threads_per_block": 1024,
+        "async_engine_count": 3,
+        "concurrent_kernels": 1,
+        "driver_version": 13000,
+        "runtime_version": 13000
+      },
+      "gpu_model": "Tesla T4",
+      "binary_sha256": {
+        "radar_bench": "b1fa05136ab997703bca968ef84610313c6346a89e51d784974d3f7176f2ace9",
+        "test_pipeline": "bcc4409d15733b0f270c8e0f0d9869ef3004cd34c75018516999600406fc1ff9",
+        "test_cuda": "f29a1b843cde2cce9c62511f89e26a9f52265a278e38260cb0e8ddf5c8b9e501",
+        "test_replay": "f4ea1ec2c4138ee852885e07b9a0e9ce9a0ec563d44658df1e8338da09230fa3",
+        "test_reference": "c3d90a985f7f8197ccc86a977c5b60f8a525a49098ac977621c8e9875bf32a54",
+        "test_synthetic": "6f963da72862348a95236a1e2d402607246044454c419dff8ba76c3e867dd117"
+      },
+      "tools": {
+        "cmake": "cmake version 3.31.10",
+        "ninja": "1.13.2.git.kitware.jobserver-pipe-1",
+        "c++": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver"
+      },
+      "compile_flags": [
+        "CMAKE_BUILD_TYPE:STRING=Release",
+        "CMAKE_CUDA_ARCHITECTURES:UNINITIALIZED=native",
+        "CMAKE_CUDA_FLAGS:STRING=",
+        "CMAKE_CUDA_FLAGS_DEBUG:STRING=-g",
+        "CMAKE_CUDA_FLAGS_MINSIZEREL:STRING=-O1 -DNDEBUG",
+        "CMAKE_CUDA_FLAGS_RELEASE:STRING=-O3 -DNDEBUG",
+        "CMAKE_CUDA_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG",
+        "CMAKE_CXX_FLAGS:STRING=",
+        "CMAKE_CXX_FLAGS_DEBUG:STRING=-g",
+        "CMAKE_CXX_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG",
+        "CMAKE_CUDA_FLAGS-ADVANCED:INTERNAL=1",
+        "CMAKE_CUDA_FLAGS_DEBUG-ADVANCED:INTERNAL=1",
+        "CMAKE_CUDA_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1",
+        "CMAKE_CUDA_FLAGS_RELEASE-ADVANCED:INTERNAL=1",
+        "CMAKE_CUDA_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_DEBUG-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1",
+        "CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1"
+      ],
+      "python_packages": {
+        "numpy": "2.1.3",
+        "pandas": "2.2.3",
+        "matplotlib": "3.10.0"
+      }
+    }
+  ],
+  "input_banks": {
+    "bank-1024": {
+      "file": "bank-1024.bin",
+      "height": 1024,
+      "width": 1024,
+      "dtype": "<u2",
+      "axes": [
+        "range_bin",
+        "doppler_bin"
+      ],
+      "frames": 16,
+      "scale": 128,
+      "seed": 20262054,
+      "generator": "mt19937_64 seed_seq, Box-Muller",
+      "clipping_count": 0,
+      "clipping_fraction": 0,
+      "targets": [
+        {
+          "y": 256,
+          "x": 256,
+          "snr_db": 10
+        },
+        {
+          "y": 256,
+          "x": 768,
+          "snr_db": 15
+        },
+        {
+          "y": 768,
+          "x": 256,
+          "snr_db": 20
+        },
+        {
+          "y": 768,
+          "x": 768,
+          "snr_db": 25
+        }
+      ]
+    },
+    "bank-128": {
+      "file": "bank-128.bin",
+      "height": 128,
+      "width": 128,
+      "dtype": "<u2",
+      "axes": [
+        "range_bin",
+        "doppler_bin"
+      ],
+      "frames": 64,
+      "scale": 128,
+      "seed": 20261158,
+      "generator": "mt19937_64 seed_seq, Box-Muller",
+      "clipping_count": 0,
+      "clipping_fraction": 0,
+      "targets": [
+        {
+          "y": 32,
+          "x": 32,
+          "snr_db": 10
+        },
+        {
+          "y": 32,
+          "x": 96,
+          "snr_db": 15
+        },
+        {
+          "y": 96,
+          "x": 32,
+          "snr_db": 20
+        },
+        {
+          "y": 96,
+          "x": 96,
+          "snr_db": 25
+        }
+      ]
+    },
+    "bank-256": {
+      "file": "bank-256.bin",
+      "height": 256,
+      "width": 256,
+      "dtype": "<u2",
+      "axes": [
+        "range_bin",
+        "doppler_bin"
+      ],
+      "frames": 64,
+      "scale": 128,
+      "seed": 20261286,
+      "generator": "mt19937_64 seed_seq, Box-Muller",
+      "clipping_count": 0,
+      "clipping_fraction": 0,
+      "targets": [
+        {
+          "y": 64,
+          "x": 64,
+          "snr_db": 10
+        },
+        {
+          "y": 64,
+          "x": 192,
+          "snr_db": 15
+        },
+        {
+          "y": 192,
+          "x": 64,
+          "snr_db": 20
+        },
+        {
+          "y": 192,
+          "x": 192,
+          "snr_db": 25
+        }
+      ]
+    },
+    "bank-512": {
+      "file": "bank-512.bin",
+      "height": 512,
+      "width": 512,
+      "dtype": "<u2",
+      "axes": [
+        "range_bin",
+        "doppler_bin"
+      ],
+      "frames": 32,
+      "scale": 128,
+      "seed": 20261542,
+      "generator": "mt19937_64 seed_seq, Box-Muller",
+      "clipping_count": 0,
+      "clipping_fraction": 0,
+      "targets": [
+        {
+          "y": 128,
+          "x": 128,
+          "snr_db": 10
+        },
+        {
+          "y": 128,
+          "x": 384,
+          "snr_db": 15
+        },
+        {
+          "y": 384,
+          "x": 128,
+          "snr_db": 20
+        },
+        {
+          "y": 384,
+          "x": 384,
+          "snr_db": 25
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

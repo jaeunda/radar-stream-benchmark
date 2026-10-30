@@ -1,0 +1,16 @@
+{
+  "name": "s05-quantization",
+  "caption": "Quantization effect and clipping.",
+  "scope": "all independent frames",
+  "sample_count": 800,
+  "sources": [
+    {
+      "path": "frames.csv",
+      "sha256": "77dc8ee6b67bdbeca332257cb59774e9018005cd02698f48b73c5d6034e7b365"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

@@ -1,0 +1,1 @@
+0; 50; 100; 150; 200; 250; Doppler bin; 0; 50; 100; 150; 200; 250; Range bin; Detected candidates (6); Injected targets; −20; −10; 0; 10; 20; 30; 10·log10(P + 1e-3) [dB]; pilot  Tesla T4

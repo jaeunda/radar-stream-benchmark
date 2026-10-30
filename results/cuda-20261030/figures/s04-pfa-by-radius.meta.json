@@ -1,0 +1,16 @@
+{
+  "name": "s04-pfa-by-radius",
+  "caption": "Pfa ratio by radius, continuous and quantized.",
+  "scope": "frame bootstrap 95% intervals",
+  "sample_count": 40,
+  "sources": [
+    {
+      "path": "pfa.csv",
+      "sha256": "87cca907550f04aed5dd26a77e5641f778dd07d4a7b66d0cc208909a77af8629"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

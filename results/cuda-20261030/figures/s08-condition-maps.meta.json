@@ -1,0 +1,28 @@
+{
+  "name": "s08-condition-maps",
+  "caption": "Every functional condition.",
+  "scope": "first retained frame of each condition; circles are integer detections",
+  "sample_count": 20,
+  "sources": [
+    {
+      "path": "pfa-t1-0.001-0.u16",
+      "sha256": "7ee072f4a12327fa40c5e0164b91de053ed394d5fbf4b987055f72304de15b46"
+    },
+    {
+      "path": "pfa-t1-0.0001-0.u16",
+      "sha256": "3057522e305d4b1a11ea64b9148f997ac474edd2a3f3d43a25f53c0b091a70fe"
+    },
+    {
+      "path": "pfa-t4-0.001-0.u16",
+      "sha256": "90b5da906c9f888721061d13b04340c039923107d60ecfa97754a9872e1f6c34"
+    },
+    {
+      "path": "pfa-t4-0.0001-0.u16",
+      "sha256": "7944aa718bf29c1ff4c78b3dd0180241bbc9c774349e985679647c04e07ecc8e"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "s16-selection-matrix",
+  "caption": "Every candidate configuration in the operating point.",
+  "scope": "pilot selection space at 256², r=6",
+  "sample_count": 5,
+  "sources": [
+    {
+      "path": "rounds.csv",
+      "sha256": "d64f212fffb92c326adcdb6c22922e9b3f0a03658bed20dceb0673c989aa5e99"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

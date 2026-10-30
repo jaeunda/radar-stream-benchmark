@@ -1,0 +1,20 @@
+{
+  "name": "fig09_capacity",
+  "caption": "Latency and miss rate for each tested load.",
+  "scope": "scheduled cohorts; drops count as misses",
+  "sample_count": 2,
+  "sources": [
+    {
+      "path": "trials.json",
+      "sha256": "63e2029994113f602047e32216ee150ab08c61d2b8339aa85dfcbc220168c6ef"
+    },
+    {
+      "path": "trials.json",
+      "sha256": "20e8fec8a8d2c3f2e4925d0007ce7f55cf2f72d633d3741d789aacec5a3c7946"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

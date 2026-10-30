@@ -1,0 +1,42 @@
+{
+  "B0": {
+    "size": 256,
+    "training": 4,
+    "algorithm": "direct",
+    "bx": 16,
+    "by": 16,
+    "padding": 0,
+    "output": "flags_cpu",
+    "streams": 1
+  },
+  "B1": {
+    "size": 256,
+    "training": 4,
+    "algorithm": "direct",
+    "bx": 32,
+    "by": 8,
+    "padding": 0,
+    "output": "flags_cpu",
+    "streams": 1
+  },
+  "B2": {
+    "size": 256,
+    "training": 4,
+    "algorithm": "shared",
+    "bx": 32,
+    "by": 8,
+    "padding": 0,
+    "output": "flags_cpu",
+    "streams": 1
+  },
+  "B3": {
+    "size": 256,
+    "training": 4,
+    "algorithm": "shared",
+    "bx": 32,
+    "by": 8,
+    "padding": 0,
+    "output": "compact",
+    "streams": 1
+  }
+}

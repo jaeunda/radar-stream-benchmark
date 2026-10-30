@@ -1,0 +1,16 @@
+{
+  "name": "fig05_blocks",
+  "caption": "Direct detection time by equal-thread block shape.",
+  "scope": "paired microbenchmark",
+  "sample_count": 1,
+  "sources": [
+    {
+      "path": "rounds.csv",
+      "sha256": "bfd630650b703d4188ebad67384d1b001434dc1935d92772ff20b4bdfc070181"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

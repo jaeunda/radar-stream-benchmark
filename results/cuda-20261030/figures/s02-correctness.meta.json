@@ -1,0 +1,16 @@
+{
+  "name": "s02-correctness",
+  "caption": "E0 mismatches and positive coverage.",
+  "scope": "every case, path, shape, padding and batch",
+  "sample_count": 3700,
+  "sources": [
+    {
+      "path": "correctness.csv",
+      "sha256": "ddb8f6e098f6c23723faf5ed832cfa9c77a0d1e442d9190f13a456c7b79bcbe1"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

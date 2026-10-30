@@ -1,0 +1,20 @@
+{
+  "name": "fig08_overlap",
+  "caption": "Measured intervals; Host waits are not on this clock.",
+  "scope": "diagnostic run on a GPU Event clock, not the capacity result",
+  "sample_count": 60,
+  "sources": [
+    {
+      "path": "staggered-s1.csv.gz",
+      "sha256": "a043263dc0ad5c31ae1de516d89e98bbbfa5a3961714d5cf8a98032a521ee38a"
+    },
+    {
+      "path": "staggered-s2.csv.gz",
+      "sha256": "7c0814d94c1b9cd8974aae31d391ee9f33a24557f63a5fa93525ef66ae139a36"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

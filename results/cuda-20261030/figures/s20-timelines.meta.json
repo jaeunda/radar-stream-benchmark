@@ -1,0 +1,36 @@
+{
+  "name": "s20-timelines",
+  "caption": "Measured overlap with 1, 2 and 4 streams.",
+  "scope": "diagnostic runs; H2D gray, detection blue, return green",
+  "sample_count": 6,
+  "sources": [
+    {
+      "path": "staggered-s1.csv.gz",
+      "sha256": "a043263dc0ad5c31ae1de516d89e98bbbfa5a3961714d5cf8a98032a521ee38a"
+    },
+    {
+      "path": "staggered-s2.csv.gz",
+      "sha256": "7c0814d94c1b9cd8974aae31d391ee9f33a24557f63a5fa93525ef66ae139a36"
+    },
+    {
+      "path": "staggered-s4.csv.gz",
+      "sha256": "61fdf76b0b026f120ffc3c9c4d8c74b9a1ad51d950498e9d9b3bbed6dd0bff1b"
+    },
+    {
+      "path": "burst-s1.csv.gz",
+      "sha256": "f4a7d0199e0fc3843e7e8aeed16fc3cdec94773ca60ade7c83b3ec2c3dc7806d"
+    },
+    {
+      "path": "burst-s2.csv.gz",
+      "sha256": "acebb6529ad486ea155224eaeb8b689b588af23331c81ed1ce90b5805fe16910"
+    },
+    {
+      "path": "burst-s4.csv.gz",
+      "sha256": "d235b70b3914bacd5ed4f6dfcf07e4da7e034f7bbaa1d83e0855c32a12c0006c"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

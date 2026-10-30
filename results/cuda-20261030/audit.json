@@ -1,0 +1,141 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "check": "correctness ran in every runtime",
+      "status": "pass",
+      "detail": "['533f349ef421']"
+    },
+    {
+      "check": "correctness rows 533f349ef421",
+      "status": "pass",
+      "detail": "3700"
+    },
+    {
+      "check": "zero sum, flag and list mismatches",
+      "status": "pass",
+      "detail": "0"
+    },
+    {
+      "check": "h1 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "h1 paired-round coverage",
+      "status": "pass",
+      "detail": "40"
+    },
+    {
+      "check": "h1 hash",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "h2 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "h2 paired-round coverage",
+      "status": "pass",
+      "detail": "420"
+    },
+    {
+      "check": "h2 hash",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "h3 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "h3 paired-round coverage",
+      "status": "pass",
+      "detail": "450"
+    },
+    {
+      "check": "h3 hash",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "integration present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "integration paired-round coverage",
+      "status": "pass",
+      "detail": "90"
+    },
+    {
+      "check": "integration hash",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity B0 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity B1 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity B2 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity B3 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity B4 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity S1 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity S2 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity S4 present",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "all denominators, cohort hashes and recomputed summaries",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "capacity boundaries closed or censored",
+      "status": "pass",
+      "detail": "{'B3': 'maximum_tested_pass', 'B0': 'maximum_tested_pass', 'B1': 'maximum_tested_pass', 'B2': 'maximum_tested_pass', 'S1': 'maximum_tested_pass', 'S2': 'maximum_tested_pass', 'S4': 'maximum_tested_pass', 'B4': 'maximum_tested_pass'}"
+    },
+    {
+      "check": "backend is CUDA",
+      "status": "pass",
+      "detail": "cuda"
+    },
+    {
+      "check": "timelines present",
+      "status": "pass",
+      "detail": ""
+    }
+  ],
+  "failures": []
+}

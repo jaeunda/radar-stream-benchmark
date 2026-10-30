@@ -1,0 +1,28 @@
+{
+  "name": "s01-input-banks",
+  "caption": "Input banks in dB with target truth.",
+  "scope": "first frame of each immutable bank, circles mark injected targets",
+  "sample_count": 4,
+  "sources": [
+    {
+      "path": "bank-128.bin",
+      "sha256": "3148a5ec6165ddabdfbe499ce187fb7cff8256287a5eb0b81fada1eec2127f48"
+    },
+    {
+      "path": "bank-256.bin",
+      "sha256": "d8dda1135284ae2fcfaedbed55c3ac24e5545151f81654cd1b232e4f387810fb"
+    },
+    {
+      "path": "bank-512.bin",
+      "sha256": "c795dbf741b35def3b5d8b62c76b74d4d5bc69ed026974ac17cf98ebbb4f660a"
+    },
+    {
+      "path": "bank-1024.bin",
+      "sha256": "bf864cb4582f25836fd885f27db5ead10791ec9f55f07b83869325209c9629a0"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

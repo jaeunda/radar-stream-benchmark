@@ -1,0 +1,16 @@
+{
+  "name": "s15-compact-stages",
+  "caption": "Where Compact spends its time.",
+  "scope": "Event stages and Host count observation",
+  "sample_count": 5,
+  "sources": [
+    {
+      "path": "rounds.csv",
+      "sha256": "251232a593b73502880c62b470482d71028aa8778745533419f7b763d1c1b571"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

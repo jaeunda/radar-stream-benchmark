@@ -1,0 +1,16 @@
+{
+  "name": "s07-background-step",
+  "caption": "CA-CFAR assumption violation near a background edge.",
+  "scope": "tenfold mean step at column 128",
+  "sample_count": 8,
+  "sources": [
+    {
+      "path": "hetero.csv",
+      "sha256": "0e97cc8ea9ce80685d3a9ee602c4b4d7f813d5a7a8521639eff7e055111504fd"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

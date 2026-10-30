@@ -1,0 +1,1 @@
+r=3; r=6; r=10; r=18; Outer radius; 0.7; 0.8; 0.9; 1.0; 1.1; 1.2; Measured / design Pfa; Design Pfa 0.001; ±15% tolerance; Continuous; Quantized; r=3; r=6; r=10; r=18; Outer radius; Design Pfa 0.0001; pilot  Tesla T4

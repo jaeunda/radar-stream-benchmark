@@ -1,0 +1,16 @@
+{
+  "name": "fig01_scene",
+  "caption": "One retained scene; dashed box is the valid CUT region.",
+  "scope": "synthetic scene, integer contract",
+  "sample_count": 1,
+  "sources": [
+    {
+      "path": "multi-isolated-0.u16",
+      "sha256": "6a0191d89cd87f84fbeabbf28d54e154921a7aa6373922babab403475c897a05"
+    }
+  ],
+  "plotting_source_sha256": "08e331e9ad2d6f4673b73aed5303aa7918256e09047be6fdcf347e3eb2b3458c",
+  "run": "pilot",
+  "gpu": "Tesla T4",
+  "source_tree": "38cbe8d100b999b8355474bc7b5ae370b01c1770d4088e79b4e55aeee13b2861"
+}

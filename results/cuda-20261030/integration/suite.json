@@ -1,0 +1,7 @@
+{
+  "group": "integration",
+  "rounds": 5,
+  "jobs": 18,
+  "warnings": [],
+  "rounds_sha256": "d64f212fffb92c326adcdb6c22922e9b3f0a03658bed20dceb0673c989aa5e99"
+}

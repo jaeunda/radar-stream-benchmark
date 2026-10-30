@@ -1,0 +1,1 @@
+low; interior; edge; low; edge; high; high; interior; $\mathdefault{10^{-7}}$; $\mathdefault{10^{-6}}$; $\mathdefault{10^{-5}}$; $\mathdefault{10^{-4}}$; $\mathdefault{10^{-3}}$; False alarm rate by region; hetero-step; Design 1e-4; low; interior; edge; low; edge; high; high; interior; hetero-target; Design 1e-4; pilot  Tesla T4
