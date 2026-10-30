@@ -54,12 +54,11 @@ so a run needs no repository access. Its identity is the source tree hash, not a
 `closure.json` reports `closed` only when all three sessions finished on one GPU model in
 distinct runtimes, the audits pass, and no required row of `requirements-audit.json` is
 `incomplete`. Whether the 1.5× target is met does not affect closure. Rows use
-`implemented`, `checked`, `measured`, `incomplete`, `optional_not_performed` or
-`owner_decision`.
+`implemented`, `checked`, `measured`, `incomplete` or `optional_not_performed`.
 
 Optional items not performed: CUB comparison, CARRADA, Nsight traces, pageable Host
 buffers, FP32 SAT error. The design allows each to be omitted, and the ledger names them.
-The repository still has no `LICENSE`; that choice belongs to the owner.
+The code is MIT licensed; see `LICENSE`.
 
 ## Design deviations
 

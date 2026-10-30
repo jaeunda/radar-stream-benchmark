@@ -52,7 +52,7 @@ R=[
 ('R46','§7.5','Event-clock diagnostics separated from capacity runs','measured','timeline/','timeline'),
 ('R47','§7.5','Nsight Systems trace (optional)','optional_not_performed','Design §13.3: Event intervals and static analysis instead',None),
 ('R48','§8.1','CPU-only build without the CUDA toolkit','checked','.github/workflows/ci.yml',None),
-('R49','§8.2','LICENSE file','owner_decision','No license chosen; the repository owner must select one',None),
+('R49','§8.2','LICENSE file','implemented','LICENSE, v4/LICENSE (MIT)',None),
 ('R50','§8.2','THIRD_PARTY record','implemented','THIRD_PARTY.md',None),
 ('R51','§8.3','Release -O3, no fast-math, resource report in build log','implemented','v4/CMakeLists.txt, build log',None),
 ('R52','§8.4','Exit codes 0/2/3/4/5 gate the notebook','checked','src/experiment.cpp, tools/runner.py',None),
