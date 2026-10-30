@@ -1,0 +1,9 @@
+{
+  "stages": [
+    "uint16 power map",
+    "Local training sum\nDirect / Shared / SAT64",
+    "Strict integer\nthreshold",
+    "Flags / stable compaction",
+    "Ordered Host list"
+  ]
+}

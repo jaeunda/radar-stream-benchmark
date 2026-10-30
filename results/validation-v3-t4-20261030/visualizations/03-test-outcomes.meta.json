@@ -1,0 +1,14 @@
+{
+  "name": "03-test-outcomes",
+  "scope": "Actual CTest outcomes; no per-cell CUDA maps are recorded by these tests",
+  "sources": [
+    {
+      "path": "/content/radar-stream-uqq8q80o/artifacts/ctest.log",
+      "sha256": "3e003ecfef6ad85364bf510782bc87ed966bc25e65738f3338c9b0e1aec1102f"
+    }
+  ],
+  "plotting_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+  "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+  "session": "session-1",
+  "data_file": "03-test-outcomes.data.json"
+}

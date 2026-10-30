@@ -1,5 +1,10 @@
 # V3: inline figures on the unchanged v2 experiments
 
+The [2026-10-30 Tesla T4 evidence](../results/validation-v3-t4-20261030/README.md)
+verifies a default v3 run: 8/8 recorded CTest passes and all six figure sets,
+including their plotted data and source hashes. It contains no optional functional
+or performance experiment outputs.
+
 Upload only `notebooks/radar_stream_validation_v3.ipynb` to Colab and run all cells.
 The embedded v2 source, CPU/CUDA gates, experiment arguments, seeds, input sizes,
 sample counts, pilot selection and confirmation workflow are unchanged. V2 itself

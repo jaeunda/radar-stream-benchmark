@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "scope": "archive integrity, provenance, correctness and visualization evidence",
+  "archive_sha256": "fdd1cff56c51e8c07aefda59d7e6648c9b6513cd85a8a1cc8436c5984bf09602",
+  "archive_bytes": 2566112,
+  "started_utc": "2026-10-30T13:04:14.425664+00:00",
+  "finished_utc": "2026-10-30T13:04:53.959702+00:00",
+  "checksum_files_verified": 38,
+  "source_files_verified": 61,
+  "overlay_files_matching_checkout": 28,
+  "source_tree_sha256": "5371299a595ec4b8617f82ef770904a4ea3c971a251bb57da9e34b51d15e2d3b",
+  "visualization_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+  "figure_source_links_verified": 12,
+  "figures": [
+    {
+      "name": "01-cfar-window",
+      "png_width": 1090,
+      "png_height": 915,
+      "png_sha256": "77644bcb28f62e648471ce0e3c32571b25d8c0b3a4953364790bae0610f2f83c",
+      "svg_sha256": "10661e7200551147bc5e1f664afe66af5e6d778979efb4f9f236548741868deb"
+    },
+    {
+      "name": "02-pipeline",
+      "png_width": 1904,
+      "png_height": 461,
+      "png_sha256": "8855d94ad15d3e50a27927a7b396e8863dff87d704d277d08e3fac439283646f",
+      "svg_sha256": "cc00c2872f791756a79eab712ea7f1944e66c60bae141958d0cca55c40faa0af"
+    },
+    {
+      "name": "03-test-outcomes",
+      "png_width": 1423,
+      "png_height": 491,
+      "png_sha256": "9a47f87b4157cbe6033eeeb578c3f26f2fc3370adcf6f333ae0d5d4143ce000a",
+      "svg_sha256": "0509960ec3a118e19ca9c15da1cb36cadb0309ba155b26cbc137466fe91222e3"
+    },
+    {
+      "name": "04-smoke-maps",
+      "png_width": 2371,
+      "png_height": 1343,
+      "png_sha256": "e289e5bc66f88a3862474586e5f3d6bb43a1cc77121f1408a08759412ea87cbb",
+      "svg_sha256": "5d853152aa635d94de3fa098ff93741ec94f04d8c2781780f2f8e716d9d6bd0e"
+    },
+    {
+      "name": "04-smoke-profiles",
+      "png_width": 2382,
+      "png_height": 616,
+      "png_sha256": "fb6a19e06567d183e8ee8b842ab99e6bde661c9d6fc050cfe23d5f76b6109102",
+      "svg_sha256": "94c07b0ff96d133771eebb8734645cb21850b1cc01e3dca8554a877cdfaa3395"
+    },
+    {
+      "name": "04-smoke-sum-agreement",
+      "png_width": 1725,
+      "png_height": 621,
+      "png_sha256": "01b6edf7803b18ba6d48fa320cf2b71c457faa926a3f6f4405cc41798f8122c8",
+      "svg_sha256": "20fe0af5e412b0cf18fb2787e9e43cfacd33b49294f0841b843cde41a9b9020d"
+    }
+  ],
+  "independently_verified_figure_data": true,
+  "recorded_ctest_passed": [
+    "replay",
+    "reference",
+    "reporting",
+    "orchestration",
+    "experiments",
+    "contracts",
+    "cuda_pipeline",
+    "cuda_direct"
+  ],
+  "independently_verified_scene_cells": 6305,
+  "valid_cuts": 4505,
+  "candidate_count": 0,
+  "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+  "performance_valid": false,
+  "limitations": [
+    "GPU tests were checked from supplied logs, not rerun locally.",
+    "Executable hashes are recorded; executable files are not included in the ZIP.",
+    "Functional, pilot and confirmation experiment outputs are absent.",
+    "Six figures visualize conceptual geometry, recorded test outcomes and CPU smoke data; no GPU performance result is supplied."
+  ]
+}

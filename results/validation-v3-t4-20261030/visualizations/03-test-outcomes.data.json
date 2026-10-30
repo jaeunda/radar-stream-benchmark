@@ -1,0 +1,22 @@
+{
+  "tests": [
+    "replay",
+    "reference",
+    "reporting",
+    "orchestration",
+    "experiments",
+    "contracts",
+    "cuda_pipeline",
+    "cuda_direct"
+  ],
+  "outcomes": [
+    "Passed",
+    "Passed",
+    "Passed",
+    "Passed",
+    "Passed",
+    "Passed",
+    "Passed",
+    "Passed"
+  ]
+}

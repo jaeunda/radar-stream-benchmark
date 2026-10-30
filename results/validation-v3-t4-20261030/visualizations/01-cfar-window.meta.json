@@ -1,0 +1,14 @@
+{
+  "name": "01-cfar-window",
+  "scope": "Conceptual geometry from the actual configuration",
+  "sources": [
+    {
+      "path": "/content/radar-stream-uqq8q80o/source-eolbi4yw/configs/smoke.json",
+      "sha256": "6669e993f33c2b0bf13ce2265844e53ba21ff58d1b6e29be0de4a3d5cab2e67c"
+    }
+  ],
+  "plotting_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+  "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+  "session": "session-1",
+  "data_file": "01-cfar-window.data.json"
+}

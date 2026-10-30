@@ -1,0 +1,110 @@
+[
+  {
+    "name": "01-cfar-window",
+    "scope": "Conceptual geometry from the actual configuration",
+    "sources": [
+      {
+        "path": "/content/radar-stream-uqq8q80o/source-eolbi4yw/configs/smoke.json",
+        "sha256": "6669e993f33c2b0bf13ce2265844e53ba21ff58d1b6e29be0de4a3d5cab2e67c"
+      }
+    ],
+    "plotting_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+    "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+    "session": "session-1",
+    "data_file": "01-cfar-window.data.json"
+  },
+  {
+    "name": "02-pipeline",
+    "scope": "Conceptual pipeline; algorithms are alternatives",
+    "sources": [
+      {
+        "path": "/content/radar-stream-uqq8q80o/source-eolbi4yw/configs/smoke.json",
+        "sha256": "6669e993f33c2b0bf13ce2265844e53ba21ff58d1b6e29be0de4a3d5cab2e67c"
+      }
+    ],
+    "plotting_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+    "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+    "session": "session-1",
+    "data_file": "02-pipeline.data.json"
+  },
+  {
+    "name": "03-test-outcomes",
+    "scope": "Actual CTest outcomes; no per-cell CUDA maps are recorded by these tests",
+    "sources": [
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/ctest.log",
+        "sha256": "3e003ecfef6ad85364bf510782bc87ed966bc25e65738f3338c9b0e1aec1102f"
+      }
+    ],
+    "plotting_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+    "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+    "session": "session-1",
+    "data_file": "03-test-outcomes.data.json"
+  },
+  {
+    "name": "04-smoke-maps",
+    "scope": "CPU correctness; no performance measurement",
+    "sources": [
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/scene.bin",
+        "sha256": "53792d7b9e9e87669bef9990e6f339504014b3cdf5ac3aeab89e3f1a721c7564"
+      },
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/reference.csv",
+        "sha256": "7641abbe8aca9391d832638cf600eb6422598135bc6ee7f9a8d4f3b7b65b6a3c"
+      },
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/config.json",
+        "sha256": "6669e993f33c2b0bf13ce2265844e53ba21ff58d1b6e29be0de4a3d5cab2e67c"
+      }
+    ],
+    "plotting_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+    "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+    "session": "session-1",
+    "data_file": "04-smoke-maps.data.json"
+  },
+  {
+    "name": "04-smoke-profiles",
+    "scope": "CPU correctness; no performance measurement",
+    "sources": [
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/scene.bin",
+        "sha256": "53792d7b9e9e87669bef9990e6f339504014b3cdf5ac3aeab89e3f1a721c7564"
+      },
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/reference.csv",
+        "sha256": "7641abbe8aca9391d832638cf600eb6422598135bc6ee7f9a8d4f3b7b65b6a3c"
+      },
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/config.json",
+        "sha256": "6669e993f33c2b0bf13ce2265844e53ba21ff58d1b6e29be0de4a3d5cab2e67c"
+      }
+    ],
+    "plotting_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+    "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+    "session": "session-1",
+    "data_file": "04-smoke-profiles.data.json"
+  },
+  {
+    "name": "04-smoke-sum-agreement",
+    "scope": "CPU correctness; no performance measurement",
+    "sources": [
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/scene.bin",
+        "sha256": "53792d7b9e9e87669bef9990e6f339504014b3cdf5ac3aeab89e3f1a721c7564"
+      },
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/reference.csv",
+        "sha256": "7641abbe8aca9391d832638cf600eb6422598135bc6ee7f9a8d4f3b7b65b6a3c"
+      },
+      {
+        "path": "/content/radar-stream-uqq8q80o/artifacts/scene-20261030T130453738752Z/config.json",
+        "sha256": "6669e993f33c2b0bf13ce2265844e53ba21ff58d1b6e29be0de4a3d5cab2e67c"
+      }
+    ],
+    "plotting_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+    "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+    "session": "session-1",
+    "data_file": "04-smoke-sum-agreement.data.json"
+  }
+]

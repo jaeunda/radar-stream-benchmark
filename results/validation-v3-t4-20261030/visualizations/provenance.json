@@ -1,0 +1,8 @@
+{
+  "v2_notebook_sha256": "0e7abaa273911a8e8e5bb832b29d06c564b33d8aec94486d7fdd8588a9133015",
+  "visualization_source_sha256": "4a6d12b88c906bb99bcc245e011c60de1adf4daaa622facb7d913484ef902a90",
+  "numpy": "2.1.3",
+  "matplotlib": "3.10.0",
+  "source_tree_sha256": "5371299a595ec4b8617f82ef770904a4ea3c971a251bb57da9e34b51d15e2d3b",
+  "selection": "All aggregate conditions; first retained frame per functional condition; first 80 completed frames per timeline. Raw evidence is retained in full."
+}

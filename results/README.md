@@ -2,6 +2,9 @@
 
 ## Attached validation evidence
 
+- [V3 Tesla T4, 2026-10-30](validation-v3-t4-20261030/README.md): original ZIP,
+  six PNG/SVG figure sets with plotted data, source metadata and a reproducible
+  verification record. Correctness and visualization validation; no performance measurements.
 - [V2 Tesla T4, 2026-10-30](validation-v2-t4-20261030/README.md): original ZIP,
   checksum, reproducible validity checker and passed validity record. Correctness
   validation only; no result analysis or performance claims.
