@@ -12,7 +12,7 @@ The **v4 experiment supports 676 streams versus 304 for the baseline**, using
 256 × 256 maps at 20 Hz per stream. Both configurations must meet a **10 ms p95
 latency limit** and **≤1% misses across all scheduled frames**, including drops and failures.
 
-![V4 stream capacity: intermediate optimizations reduce capacity before the final four-stream configuration reaches 676](results/validation-v4-t4-20261030/figures/fig10_ablation.png)
+[![V4 Tesla T4: measured radar detections and 2.224× stream capacity, from 304 to 676 streams](docs/assets/results/v4-t4-hero.svg)](docs/analysis/v4-t4-20261030.md)
 
 Local timing improvements alone did not increase capacity; the final four-stream
 configuration did. All 3,700 correctness rows had zero sum, flag or ordered-list mismatches.
