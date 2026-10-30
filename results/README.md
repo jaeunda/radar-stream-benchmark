@@ -1,5 +1,11 @@
 # Result evidence
 
+## Attached validation evidence
+
+- [V2 Tesla T4, 2026-10-30](validation-v2-t4-20261030/README.md): original ZIP,
+  checksum, reproducible validity checker and passed validity record. Correctness
+  validation only; no result analysis or performance claims.
+
 Use one new directory per run. Raw working outputs are local by default. Publish
 selected, reviewed evidence together with its configuration and provenance when a
 research result is ready; write its interpretation in `docs/results.md`.

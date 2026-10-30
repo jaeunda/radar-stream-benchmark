@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "scope": "archive integrity, provenance and correctness evidence only",
+  "archive_sha256": "696c0795aab4b73e56e11959e126f6b1d7b404f93aae6681407b80e88d862e4f",
+  "archive_bytes": 1900465,
+  "checksum_files_verified": 11,
+  "source_files_verified": 61,
+  "overlay_files_matching_checkout": 28,
+  "source_tree_sha256": "5371299a595ec4b8617f82ef770904a4ea3c971a251bb57da9e34b51d15e2d3b",
+  "recorded_ctest_passed": [
+    "replay",
+    "reference",
+    "reporting",
+    "orchestration",
+    "experiments",
+    "contracts",
+    "cuda_pipeline",
+    "cuda_direct"
+  ],
+  "independently_verified_scene_cells": 6305,
+  "gpu": "Tesla T4, 580.82.07, 15360 MiB",
+  "performance_valid": false,
+  "limitations": [
+    "GPU tests were checked from supplied logs, not rerun locally.",
+    "Executable hashes are recorded; executable files are not included in the ZIP.",
+    "Functional, pilot and confirmation experiment outputs are absent."
+  ]
+}
