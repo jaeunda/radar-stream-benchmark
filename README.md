@@ -74,6 +74,11 @@ runtime type**. `CUDA_MODE="cuda"` requires CUDA; compilation or correctness fai
 stop the run. `CUDA_MODE="cpu"` explicitly selects CPU checks. This historical v1 notebook runs correctness only. Use the [v2 notebook](notebooks/radar_stream_validation_v2.ipynb)
 for the current implementation and optional functional/pilot experiments.
 
+For inline figures at each available stage, use the [v3 notebook](notebooks/radar_stream_validation_v3.ipynb).
+It preserves v2's experiment source and settings, displays results in notebook cells,
+and includes PNG/SVG figures and plotted data in the final evidence ZIP, without
+generating a report. See [v3 visualization coverage](docs/visualization-v3.md).
+
 Each execution creates an isolated workspace and offers a ZIP download containing
 source, exact input/configuration, outputs, environment, build/test logs, and hashes.
 Save the ZIP before ending the runtime. The embedded snapshot includes committed files

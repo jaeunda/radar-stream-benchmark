@@ -22,6 +22,10 @@ jobs:
           python3 -m venv /tmp/rsb-report
           /tmp/rsb-report/bin/pip install 'matplotlib>=3.8,<4'
           MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-report/bin/python tests/test_reporting.py
+      - name: V3 visualization contracts and evidence-derived figures
+        run: MPLBACKEND=Agg MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-report/bin/python tests/test_visualization_v3.py
+      - name: V3 standalone visualization and final ZIP
+        run: MPLBACKEND=Agg MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-report/bin/python tools/run_notebook.py --notebook notebooks/radar_stream_validation_v3.ipynb --cuda-mode cpu
   cuda-compile:
     runs-on: ubuntu-latest
     steps:
