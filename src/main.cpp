@@ -3,12 +3,19 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
-// Minimal validation interface; experiment orchestration lives in tools/smoke.py.
+// Reference interface; experiment commands exist when a backend is built.
+#ifdef RSB_HAS_BACKEND
+int run_experiment(int argc, char** argv);
+#endif
 int main(int argc, char** argv) {
     if (argc == 2 && std::string(argv[1]) == "--help") {
-        std::cout << "radar_bench reference HEIGHT WIDTH GUARD TRAINING A INPUT.bin OUTPUT.csv\n";
+        std::cout << "radar_bench reference HEIGHT WIDTH GUARD TRAINING A INPUT.bin OUTPUT.csv\n"
+                  << "radar_bench env|generate|validate|function|bench|replay|replay-check|capacity --key value ...\n";
         return 0;
     }
+#ifdef RSB_HAS_BACKEND
+    if (argc >= 2 && std::string(argv[1]) != "reference") return run_experiment(argc, argv);
+#endif
     if (argc != 9 || std::string(argv[1]) != "reference") {
         std::cerr << "Unsupported command; use --help.\n";
         return 2;

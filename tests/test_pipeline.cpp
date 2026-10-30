@@ -21,7 +21,7 @@ int main() {
             }
         for(const auto& c:cases) {
             auto expected=rsb::reference(c.power,c.config);
-            for(auto algorithm:{rsb::Algorithm::direct,rsb::Algorithm::shared,rsb::Algorithm::sat64})
+            for(auto algorithm:{rsb::Algorithm::direct,rsb::Algorithm::shared,rsb::Algorithm::sat64,rsb::Algorithm::sat32})
                 for(auto output:{rsb::Output::flags_cpu,rsb::Output::compact})
                     for(auto shape:{std::pair<int,int>{16,16},{32,8},{8,32}})
                         for(int padding:{0,1}) {
@@ -51,7 +51,7 @@ int main() {
         bank[1][32*97+48]=65535;
         for(size_t i=0;i<bank[2].size();++i) {bank[2][i]=rng()%65536;bank[3][i]=(i+i/97)%2?65535:0;}
         std::vector<rsb::Detection> expected;for(auto& p:bank) expected.push_back(rsb::reference(p,c));
-        for(auto algorithm:{rsb::Algorithm::direct,rsb::Algorithm::shared,rsb::Algorithm::sat64})
+        for(auto algorithm:{rsb::Algorithm::direct,rsb::Algorithm::shared,rsb::Algorithm::sat64,rsb::Algorithm::sat32})
         for(auto output:{rsb::Output::flags_cpu,rsb::Output::compact})
         for(int streams:{1,2,4}) {
             rsb::PipelineOptions o{algorithm,output,32,8,1,true};
@@ -67,6 +67,23 @@ int main() {
                     while(!slots[slot]->poll()) {}
                     compare(expected[(frame+slot)%bank.size()],slots[slot]->take());
                 }
+            }
+        }
+        // Batches: frames keep independent lists, including a partial final batch.
+        for(auto algorithm:{rsb::Algorithm::direct,rsb::Algorithm::shared,rsb::Algorithm::sat64,rsb::Algorithm::sat32})
+        for(auto output:{rsb::Output::flags_cpu,rsb::Output::compact})
+        for(int k:{1,2,4,8}) {
+            rsb::PipelineOptions o{algorithm,output,32,8,0,false,k};
+            rsb::Pipeline pipeline(c,o);
+            for(int frame=0;frame<200;) {
+                int used=1+(frame%k);
+                std::vector<const std::vector<uint16_t>*> group;
+                for(int i=0;i<used;++i) group.push_back(&bank[(frame+i)%bank.size()]);
+                pipeline.submit_batch(group); while(!pipeline.poll()) {}
+                auto results=pipeline.take_batch();
+                if(int(results.size())!=used) throw std::runtime_error("Batch result count");
+                for(int i=0;i<used;++i) if(results[i].indices!=expected[(frame+i)%bank.size()].indices) throw std::runtime_error("Batch list mismatch");
+                frame+=used;
             }
         }
         std::cout<<"All pipeline algorithms, returns, padding, shapes and slot reuse passed\n";

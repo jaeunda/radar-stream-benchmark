@@ -25,7 +25,7 @@ def run_notebook(path,state,runtime,approve=None,overrides=None,stop_after=None)
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--notebook',type=Path,default=Path(__file__).resolve().parents[2]/'notebooks/radar_stream_validation_v4.ipynb')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--notebook',type=Path,default=Path(__file__).resolve().parents[1]/'notebooks/radar_stream_validation_v4.ipynb')
     p.add_argument('--keep',type=Path);a=p.parse_args()
     root=Path(tempfile.mkdtemp(prefix='rsb-rehearsal-'));state=root/'state'
     run_notebook(a.notebook,state,'a')

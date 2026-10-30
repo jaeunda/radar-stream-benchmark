@@ -91,8 +91,8 @@ layout, local execution, and limitations.
 The [v4 notebook](notebooks/radar_stream_validation_v4.ipynb) runs the whole design from
 one file: pilot, reviewed freeze, three independent confirmation sessions on the same GPU
 model, verdicts, audit, figures and final evidence. Run all once per runtime; a ledger in
-Google Drive picks the next stage. See [v4 guide](docs/validation-v4.md). V1–v3 notebooks
-and their evidence are unchanged, and v4 lives in its own [`v4/`](v4) source tree.
+Google Drive picks the next stage. See the [v4 guide](docs/validation-v4.md). V1–v3
+notebooks carry their own source and their evidence is unchanged.
 
 ## Results
 

@@ -11,6 +11,14 @@
       }
     },
     {
+      "name": "fixture-release",
+      "inherits": "cpu-release",
+      "binaryDir": "${sourceDir}/build/fixture",
+      "cacheVariables": {
+        "RSB_FIXTURE_BACKEND": "ON"
+      }
+    },
+    {
       "name": "cuda-release",
       "inherits": "cpu-release",
       "binaryDir": "${sourceDir}/build/cuda",
@@ -26,6 +34,10 @@
       "configurePreset": "cpu-release"
     },
     {
+      "name": "fixture-release",
+      "configurePreset": "fixture-release"
+    },
+    {
       "name": "cuda-release",
       "configurePreset": "cuda-release"
     }
@@ -34,6 +46,13 @@
     {
       "name": "cpu-release",
       "configurePreset": "cpu-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "fixture-release",
+      "configurePreset": "fixture-release",
       "output": {
         "outputOnFailure": true
       }

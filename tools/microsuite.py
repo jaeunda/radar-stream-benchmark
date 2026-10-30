@@ -28,7 +28,7 @@ def execute(ctx,out,name,jobs,calls,rounds):
         for r in range(rounds):
             order=[j['id'] for j in jobs];ctx.rng.shuffle(order)
             f.writelines(f'{r}\t{i}\n' for i in order)
-    ctx.execute('micro-suite','--jobs',jobs_file,'--order',order_file,'--out',raw)
+    ctx.execute('bench','--jobs',jobs_file,'--order',order_file,'--out',raw)
     return raw
 
 

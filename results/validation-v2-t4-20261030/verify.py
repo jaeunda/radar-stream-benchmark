@@ -1,4 +1,5 @@
 """Verify this evidence without executing archived code or analyzing results."""
+import subprocess
 import csv
 import hashlib
 import io
@@ -8,6 +9,8 @@ import re
 import struct
 import tarfile
 import zipfile
+
+EVIDENCE_COMMIT = '2087d123b8a2e7805fa2f2b83be0bd1c30187af0'
 
 
 def sha(data):
@@ -39,7 +42,8 @@ with zipfile.ZipFile(archive) as z:
         assert all(m.isfile() for m in members)
         assert all(sha(tar.extractfile(m).read()) == inventory[m.name] for m in members)
     root = folder.parents[1]
-    assert all(sha((root / n).read_bytes()) == digest for n, digest in overlay['files'].items()), 'Overlay differs from checkout'
+    # Later revisions replace these paths, so the identity check reads the recording commit.
+    assert all(sha(subprocess.check_output(['git', 'show', f'{EVIDENCE_COMMIT}:{n}'], cwd=root)) == digest for n, digest in overlay['files'].items()), 'Overlay differs from recording commit'
     log = z.read('ctest.log').decode()
     tests = re.findall(r'"([^"\n]+)" start time:', log)
     assert len(tests) == 8 and log.count('Test Passed.') == 8

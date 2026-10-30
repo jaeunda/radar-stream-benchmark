@@ -5,6 +5,6 @@ The file is little-endian row-major uint16; shape, quantization, coefficient, se
 and clipping are recorded in adjacent configuration and manifest files. The input
 hash identifies the actual bytes used by the reference check.
 
-Future performance banks will include four isolated targets at quarter/three-quarter
-coordinates with SNR 10, 15, 20, and 25 dB. Save exact coordinates after resizing.
-Large banks remain local; retain reproducible generation settings and byte hashes.
+V4 performance banks come from `radar_bench generate`: four isolated targets at
+quarter/three-quarter coordinates with SNR 10, 15, 20, and 25 dB, with exact coordinates
+in the adjacent JSON. Banks stay out of Git; the campaign retains them with byte hashes.

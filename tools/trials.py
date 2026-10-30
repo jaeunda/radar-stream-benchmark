@@ -1,4 +1,4 @@
-"""Recompute replay metrics from raw scheduled-frame cohorts; never invent M*."""
+"""Independent audit of the C++ replay summaries, recomputed from raw cohorts."""
 import math
 
 

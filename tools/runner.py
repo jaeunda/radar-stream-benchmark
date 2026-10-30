@@ -1,4 +1,4 @@
-"""Experiment context: exact binaries, exit-code gates, raw files and hashes."""
+"""Experiment context: the exact binary, exit-code gates, raw files and hashes."""
 import gzip
 import hashlib
 import json
@@ -44,11 +44,15 @@ class Context:
 
     def bank(self,size): return self.banks/f'bank-{size}.bin'
 
-    def execute(self,*args,timeout=None):
-        command=[str(self.binary),*map(str,args)]
-        result=subprocess.run(command,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=timeout)
-        with self.log.open('a') as f: f.write('+ '+' '.join(command)+'\n'+result.stdout+f'[exit {result.returncode}]\n')
-        if result.returncode:
-            reason=EXIT.get(result.returncode,'unexpected exit')
-            raise RuntimeError(f'radar_experiment {args[0]}: {reason} ({result.returncode}): {result.stdout.strip()[-400:]}')
-        return result.stdout
+    def execute(self,*args,echo=False):
+        command=[str(self.binary),*map(str,args)];lines=[]
+        with self.log.open('a') as log, subprocess.Popen(command,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT) as process:
+            log.write('+ '+' '.join(command)+'\n')
+            for line in process.stdout:
+                log.write(line);lines.append(line)
+                if echo: print(line,end='',flush=True)
+            code=process.wait();log.write(f'[exit {code}]\n')
+        if code:
+            reason=EXIT.get(code,'unexpected exit')
+            raise RuntimeError(f"radar_bench {args[0]}: {reason} ({code}): {''.join(lines).strip()[-400:]}")
+        return ''.join(lines)

@@ -1,4 +1,4 @@
-"""Build the standalone v4 notebook; the v4 source tree travels inside it, checksummed."""
+"""Build the standalone v4 notebook; the experiment source travels inside it, checksummed."""
 import base64
 import gzip
 import hashlib
@@ -9,11 +9,19 @@ import textwrap
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-OUTPUT=ROOT.parent/'notebooks/radar_stream_validation_v4.ipynb'
+OUTPUT=ROOT/'notebooks/radar_stream_validation_v4.ipynb'
+# The experiment tree. V1–v3 notebooks carry their own source, so their tools stay out.
+INCLUDE=('CMakeLists.txt','CMakePresets.json','LICENSE','THIRD_PARTY.md','include','src','tests','configs/v4-pilot.json','configs/v4-rehearsal.json',*(f'tools/{n}.py' for n in
+         ('audit','campaign','capacity','deck','figures','function_stats','microsuite','plan','rehearse','requirements','runner','selection','stats','trials')))
+EXCLUDE=('tests/test_visualization_v3.py',)
 
 
 def source_files():
-    return sorted(p for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts)
+    files=[]
+    for name in INCLUDE:
+        path=ROOT/name
+        files+=[path] if path.is_file() else [p for p in path.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    return sorted(p for p in files if str(p.relative_to(ROOT)) not in EXCLUDE)
 
 
 def payload():
@@ -43,7 +51,7 @@ def cells(data,tree):
 md('C00','''
 # Radar Stream Benchmark v4: closing the experiment
 
-이 노트북은 `radar-stream-benchmark`의 C++/CUDA 실행 파일을 빌드하고 실험 결과를 시각화한다. `smoke`는 설치 확인, `pilot`은 설계 점검, `confirm`은 동결한 조건의 확인 실험이다. 성능 결과는 기록된 GPU·commit·config·입력 hash 조건에 한정된다.
+This notebook builds the C++/CUDA executable of `radar-stream-benchmark` and visualizes its results. `smoke` checks the installation, `pilot` checks the design, and `confirm` is the frozen confirmation experiment. Performance results hold only for the recorded GPU, source, configuration and input hashes.
 
 **Question.** At 256×256 and 20 Hz per stream, does the optimized pipeline return the same candidate list while sustaining at least 1.5× the baseline stream count under a 10 ms deadline?
 
@@ -126,7 +134,7 @@ print("GPU model:", GPU_MODEL)
 md('C03-guide','''
 ## C03. Restore the embedded source
 
-The v4 tree is carried inside this notebook as a checksummed archive. No repository access, credentials or input data are needed. Every file hash is recomputed and compared with the tree identity before anything runs.
+The experiment source is carried inside this notebook as a checksummed archive. No repository access, credentials or input data are needed. Every file hash is recomputed and compared with the tree identity before anything runs.
 '''),
 code('C03-payload',payload_cell),
 code('C03','''
@@ -185,7 +193,7 @@ else:
     STATE = Path(STATE_DIRECTORY)
 BACKEND = "cuda" if CUDA_MODE == "cuda" else "cpu_fixture"
 C = Campaign(SOURCE, STATE, WORKDIR, BACKEND, SOURCE_TREE_SHA256, approve=APPROVE_FREEZE or None, profile=PROFILE,
-             allow_partial=ALLOW_PARTIAL_CLOSE, plan_name="pilot.json" if CUDA_MODE == "cuda" else "rehearsal.json", display=display)
+             allow_partial=ALLOW_PARTIAL_CLOSE, plan_name="v4-pilot.json" if CUDA_MODE == "cuda" else "v4-rehearsal.json", display=display)
 STAGE = C.begin(GPU_MODEL)
 if STAGE == "closed":
     print("This campaign is closed. The final ZIP is in", STATE / "final")
@@ -203,16 +211,16 @@ md('C09-guide','''
 
 **C09** creates the immutable banks in the pilot; confirmation reuses frozen bytes. **C10 (E0)** compares every contract case on every algorithm, return path, block shape, padding and batch size with the CPU reference; any mismatch stops the run and keeps the failing input. The smoke suite then checks the whole flow in about a minute. **C11** replays arrivals with a dummy consumer, because a Host that cannot supply the load must not be read as a GPU limit.
 '''),
-code('C09','C.banks()'),
-code('C10','C.correctness()\nC.smoke()'),
-code('C11','C.replay_check()'),
+code('C09','C.banks()\nC.figure("inputs")'),
+code('C10','C.correctness()\nC.figure("correctness")\nC.smoke()'),
+code('C11','C.replay_check()\nC.figure("supply")'),
 md('C13-guide','''
 ## C13–C14. E1/E2 detection behavior
 
 *Holds fixed:* the integer contract. *Varies:* radius, Pfa, SNR, near targets, background step. Each frame is computed twice from the same power: continuous FP64 and quantized integer. The integer flags from an independent NumPy path must equal the C++ reference, and every frame runs on every CUDA path. Confidence intervals resample frames, not correlated CUTs. The ±15% engineering tolerance and theory-inside-CI are separate findings.
 '''),
 code('C13','C.functional()'),
-code('C14','C.figure("fig01_scene", "fig02_pfa", "fig03_pd")'),
+code('C14','C.figure("fig01_scene", "fig02_pfa", "fig03_pd", "function_pfa", "function_counts", "function_targets", "function_hetero", "function_maps", "function_paths")'),
 md('C15-guide','''
 ## C15–C19. H1, H2, H3 microbenchmarks
 
@@ -222,11 +230,11 @@ Each suite runs in one process with all pipelines preallocated, so a paired roun
 - **H2:** Direct, Shared and SAT64 total GPU time, including both SAT scans and the transpose. The falling SAT/Direct ratio and the 10% gain at 512², r=18 are judged separately.
 - **H3:** Full Flag against Compact until the Host list exists, including the count round trip. Artificial flags isolate the output stage; the scene's real density is shown beside them.
 '''),
-code('C15','C.micro("h1")\nC.figure("fig05_blocks")'),
+code('C15','C.micro("h1")\nC.figure("fig05_blocks", "h1_detail")'),
 code('C16','C.micro("h2")'),
-code('C17','C.figure("fig06_local_sum")'),
+code('C17','C.figure("fig06_local_sum", "h2_grid", "h2_ratio", "h2_stages")'),
 code('C18','C.micro("h3")'),
-code('C19','C.figure("fig07_compaction")'),
+code('C19','C.figure("fig07_compaction", "h3_grid", "h3_stages")'),
 md('C20-guide','''
 ## C20–C22. H4 and H-main capacity
 
@@ -234,20 +242,20 @@ Pilot rules choose block shape, sum path and return path; confirmation reads the
 
 The timeline runs near capacity and under a burst, because frames cannot overlap at a light load. It is diagnostic and separate from the capacity result.
 '''),
-code('C20-select','C.micro("integration")\nC.select()'),
+code('C20-select','C.micro("integration")\nC.select()\nC.figure("fig04_baseline_stages", "integration_matrix")'),
 code('C20','C.capacity_streams()'),
-code('C22','C.capacity_stages()'),
-code('C21','C.timeline()'),
+code('C22','C.capacity_stages()\nC.figure("fig09_capacity", "fig10_ablation", "capacity_curves", "capacity_load", "capacity_boundary")'),
+code('C21','C.timeline()\nC.figure("fig08_overlap", "timeline_all")'),
 md('C23-guide','''
 ## C23. E8 auxiliaries
 
 Simultaneous arrivals and batch sizes k=1,2,4,8 with a 1 ms collection limit, run in the pilot and `confirm-1`. These stay in `aux/` and never enter the primary verdict. SAT32-mod is measured inside the H2 suite.
 '''),
-code('C23','C.auxiliary()'),
+code('C23','C.auxiliary()\nC.figure("aux_burst", "aux_batch")'),
 md('C24-guide','''
 ## C24–C27. Session statistics, audit, figures and evidence
 
-Statistics are recomputed from raw rounds and cohorts. Missing results stay missing and are never drawn as zero. A failed audit stops the bundle. Each finished session writes its evidence ZIP to durable storage.
+Statistics are computed from raw rounds and cohorts, and Python independently recomputes every C++ replay summary. Missing results stay missing and are never drawn as zero. Figures also appear beside each suite above; all of them, with plotted sources, are in `figures/`. A failed audit stops the bundle. Each finished session writes its evidence ZIP to durable storage.
 '''),
 code('C24','C.statistics()'),
 code('C25','C.audit()'),
@@ -267,7 +275,7 @@ code('C12','C.freeze()'),
 md('C28-guide','''
 ## C28. Closure and next step
 
-When `confirm-3` finishes, this cell builds the final evidence: per-session and combined verdicts, the requirement ledger, fig01–fig10 in PNG, SVG and PDF, the ten-slide deck, the filled conclusion sentence and `radar-stream-final-evidence.zip`. Otherwise it tells you what to do next. Verdicts are 지지, 부분 지지, 비지지, 판정 유보 or 미완료, and the 1.5× result is reported as measured, whichever way it falls.
+When `confirm-3` finishes, this cell builds the final evidence: per-session and combined verdicts, the requirement ledger, fig01–fig10 in PNG, SVG and PDF, the ten-slide deck, the filled conclusion sentence and `radar-stream-final-evidence.zip`. Otherwise it tells you what to do next. Verdicts are supported, partially supported, not supported, inconclusive or incomplete, and the 1.5× result is reported as measured, whichever way it falls.
 '''),
 code('C28','''
 if C.ready_to_close():

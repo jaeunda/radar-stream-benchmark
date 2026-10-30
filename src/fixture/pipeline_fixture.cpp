@@ -60,6 +60,7 @@ void Pipeline::prepare_flags(const std::vector<std::uint8_t>& flags) {
 void Pipeline::submit_return() {
     auto& v=*impl; if(v.state||!v.flags_prepared) throw std::logic_error("Prepare flags on an idle slot first");
     v.state=1; v.flag_job=true; v.host={}; v.host.submit_ns=host_now(); v.last={}; v.last.return_ms=float(v.return_us()/1000);
+    if(v.o.output==Output::compact) { v.last.compact_ms=v.last.return_ms*.6f; v.last.count_d2h_ms=v.last.return_ms*.2f; v.last.list_d2h_ms=v.last.return_ms*.2f; }
     v.ready_at=v.host.submit_ns+(long long)(v.return_us()*1000); v.host.count_observed_ns=v.o.output==Output::compact?v.ready_at:0;
 }
 bool Pipeline::poll() { if(!impl->state) throw std::logic_error("No submitted frame"); return host_now()>=impl->ready_at; }

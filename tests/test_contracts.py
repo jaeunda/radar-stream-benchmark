@@ -42,10 +42,9 @@ class Contracts(unittest.TestCase):
                 compile(''.join(cell['source']), '<notebook>', 'exec')
 
 
-    def test_v2_overlay_and_generator(self):
+    def test_v2_overlay_is_self_consistent(self):
         import hashlib
         import ast
-        import make_validation_v2_notebook as generator
         nb = json.loads((ROOT/'notebooks/radar_stream_validation_v2.ipynb').read_text())
         for cell in nb['cells']:
             if cell['cell_type'] == 'code':
@@ -55,13 +54,18 @@ class Contracts(unittest.TestCase):
         overlay = next(c for c in nb['cells'] if c['id']=='validation-v2-overlay')
         tree = ast.parse(''.join(overlay['source']))
         patches, hashes = [ast.literal_eval(node.value) for node in tree.body[:2]]
-        self.assertEqual(set(patches),set(generator.PATCH_FILES))
+        self.assertEqual(set(patches),set(hashes))
         for name in patches:
-            self.assertEqual(patches[name],(ROOT/name).read_text(),name)
-            self.assertEqual(hashes[name],hashlib.sha256((ROOT/name).read_bytes()).hexdigest(),name)
-        before=(ROOT/'notebooks/radar_stream_validation_v2.ipynb').read_bytes()
-        subprocess.run([sys.executable,str(ROOT/'tools/make_validation_v2_notebook.py')],check=True,capture_output=True)
-        self.assertEqual(before,(ROOT/'notebooks/radar_stream_validation_v2.ipynb').read_bytes())
+            self.assertEqual(hashes[name],hashlib.sha256(patches[name].encode()).hexdigest(),name)
+
+    def test_v4_notebook_embeds_this_source(self):
+        import make_validation_v4_notebook as generator
+        saved = json.loads((ROOT/'notebooks/radar_stream_validation_v4.ipynb').read_text())
+        self.assertEqual(saved,generator.build())
+        for cell in saved['cells']:
+            if cell['cell_type'] == 'code':
+                compile(''.join(cell['source']), cell['id'], 'exec')
+                self.assertEqual(cell['outputs'],[])
 
 
 class NotebookBootstrap(unittest.TestCase):

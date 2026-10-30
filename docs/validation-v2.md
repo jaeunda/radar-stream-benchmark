@@ -1,5 +1,11 @@
 # V2 implementation and experiment status
 
+Historical record. V4 replaced the runners named here (`tools/experiments.py`,
+`tools/report_v2.py` and others) and the [v4 guide](validation-v4.md) is current. They
+remain in Git history; the v2 notebook embeds its own copies and still runs.
+`tools/functional.py`, `tools/analyze_functional.py` and `tools/summarize_trials.py` stay
+because `tools/visualize_v3.py` imports them.
+
 V2 retains the original full design scope: Direct/Shared/SAT64, two candidate
 return paths, Stream 1/2, E1–E7, frozen B0–B4 comparisons, capacity boundaries,
 three independent sessions on the same GPU model, raw evidence, plots and a

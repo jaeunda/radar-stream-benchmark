@@ -7,7 +7,7 @@ from plan import training_cells
 from runner import read_csv, read_json, write_json
 from selection import load_group
 
-LABELS=dict(supported='지지',partially_supported='부분 지지',not_supported='비지지',inconclusive='판정 유보',incomplete='미완료')
+LABELS=dict(supported='supported',partially_supported='partially supported',not_supported='not supported',inconclusive='inconclusive',incomplete='incomplete')
 
 
 def paired(base,candidate,seed=42):
@@ -154,14 +154,12 @@ def campaign_summary(session_dirs,out,sessions_required=3):
 def conclusion(summary,gpu):
     """The design's one-sentence template, filled only from measured values."""
     h=summary['verdicts']['H-main'];items=h['per_session']
-    if h['status'] in ('incomplete',) or not items: return '측정 전이거나 필수 결과가 빠져 결론을 쓰지 않는다: H-main 미완료.'
-    values=[i for i in items if 'ratio' in i or 'ratio_lower_bound' in i]
-    if not values or any('ratio' not in i for i in items):
-        return f"{gpu}에서 처리 용량 경계가 확정되지 않아 H-main은 판정 유보다."
+    if h['status']=='incomplete' or not items: return 'No conclusion: H-main is incomplete because required results are missing.'
+    if any('ratio' not in i for i in items): return f'On {gpu} the capacity boundary was not closed, so H-main is inconclusive.'
     base=[i['base'] for i in items];final=[i['candidate'] for i in items];r=[i['ratio'] for i in items]
-    bound='≥' if any(i.get('lower_bound') for i in items) else ''
-    limit=dict(h2d='입력 전송',detection='검출 계산',**{'return':'후보 반환'}).get(summary['sessions'][-1].get('bottleneck',{}).get('stage'),'미확정')
+    bound='at least ' if any(i.get('lower_bound') for i in items) else ''
+    limit=dict(h2d='input transfer',detection='detection',**{'return':'candidate return'}).get(summary['sessions'][-1].get('bottleneck',{}).get('stage'),'undetermined')
     span=lambda v:f'{min(v)}–{max(v)}' if min(v)!=max(v) else f'{v[0]}'
-    ratio_text=f'{r[0]:.2f}' if f'{min(r):.2f}'==f'{max(r):.2f}' else f'{min(r):.2f}–{max(r):.2f}'
-    return (f"[{gpu}, 256², 20Hz, 합성 입력]에서 같은 검출 결과를 유지하며 10ms 마감 기준의 처리 가능 스트림 수가 {span(base)}에서 {bound}{span(final)}로 "
-            f"{ratio_text}배 변했고, 개선을 제한한 단계는 {limit}이었다. (H-main: {h['label']})")
+    ratio=f'{r[0]:.2f}' if f'{min(r):.2f}'==f'{max(r):.2f}' else f'{min(r):.2f}–{max(r):.2f}'
+    return (f'On {gpu} at 256², 20 Hz with synthetic input and identical detections, the streams sustained under the 10 ms deadline '
+            f"went from {span(base)} to {bound}{span(final)}, a {ratio}× change; the limiting stage was {limit}. H-main: {h['label']}.")

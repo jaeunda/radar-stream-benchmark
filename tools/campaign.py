@@ -16,9 +16,8 @@ import uuid
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
-import banks as bank_tools
 import capacity as capacity_tools
-import functional
+import function_stats
 import microsuite
 from audit import session_audit
 from plan import GROUPS, group_jobs, load_plan, matrix, replay_config, validate_plan
@@ -52,7 +51,7 @@ def tree_hash(root):
 
 
 class Campaign:
-    def __init__(self,source,state,work,backend,tree_sha256,approve=None,profile='auto',allow_partial=False,plan_name='pilot.json',display=None):
+    def __init__(self,source,state,work,backend,tree_sha256,approve=None,profile='auto',allow_partial=False,plan_name='v4-pilot.json',display=None):
         self.source,self.state,self.work=Path(source),Path(state),Path(work);self.backend=backend;self.tree=tree_sha256
         self.approve,self.profile,self.allow_partial,self.plan_name=approve,profile,allow_partial,plan_name
         self.display=display or (lambda fig:None);self.state.mkdir(parents=True,exist_ok=True);self.work.mkdir(parents=True,exist_ok=True)
@@ -130,7 +129,7 @@ class Campaign:
     def is_pilot(self): return self.stage=='pilot'
 
     @property
-    def binary_path(self): return self.build_dir/'radar_experiment'
+    def binary_path(self): return self.build_dir/'radar_bench'
 
     @property
     def build_dir(self): return self.work/'build'/self.runtime
@@ -163,7 +162,7 @@ class Campaign:
             device=read_json(out/'device.json')
             if device['backend']!=self.backend: raise RuntimeError('Built backend differs from the requested backend')
             env=dict(runtime=self.runtime,utc=now(),python=sys.version,platform=platform.platform(),cpu_count=os.cpu_count(),device=device,gpu_model=self.gpu_model,
-                     binary_sha256={b:sha(self.build_dir/b) for b in ('radar_experiment','radar_bench','test_pipeline','test_cuda','test_replay','test_reference')},
+                     binary_sha256={b:sha(self.build_dir/b) for b in ('radar_bench','test_pipeline','test_cuda','test_replay','test_reference','test_synthetic')},
                      tools={t:self.shell(t,'--version').strip().splitlines()[0] for t in ('cmake','ninja','c++')+(('nvcc',) if self.backend=='cuda' else ())})
             cache=(self.build_dir/'CMakeCache.txt').read_text().splitlines()
             env['compile_flags']=[l for l in cache if l.startswith(('CMAKE_CUDA_FLAGS','CMAKE_CXX_FLAGS','CMAKE_BUILD_TYPE','CMAKE_CUDA_ARCHITECTURES'))]
@@ -214,13 +213,17 @@ class Campaign:
         missing=[g for g in gates if g not in self.gates]
         if missing: raise RuntimeError(f'Gates not passed: {missing}')
 
+    def generate_banks(self,folder,seed):
+        sizes=','.join(f'{k}:{v}' for k,v in self.plan['bank_frames'].items())
+        if sum(int(k)**2*2*v for k,v in self.plan['bank_frames'].items())>256*2**20: raise ValueError('Input banks exceed the 256 MiB budget')
+        self.ctx.execute('generate','--out',folder,'--sizes',sizes,'--seed',seed)
+        return {k:sha(Path(folder)/f'bank-{k}.bin') for k in self.plan['bank_frames']}
+
     def banks(self):
         if not self.active: return
         self.require('ctest')
         if self.is_pilot:
-            def body(out):
-                bank_tools.generate_all(out,self.plan,self.plan['seed'])
-            self.suite('banks',body);self.bank_dir=self.run/'banks';self.ctx.banks=self.bank_dir
+            self.suite('banks',lambda out:self.generate_banks(out,self.plan['seed']));self.bank_dir=self.run/'banks';self.ctx.banks=self.bank_dir
         else:
             (self.run/'banks-frozen.json').write_text(json.dumps(self.plan['bank_sha256'],indent=2))
         print('Input banks:',{p.name:p.stat().st_size for p in sorted(self.bank_dir.glob('*.bin'))})
@@ -228,7 +231,7 @@ class Campaign:
     def correctness(self):
         if not self.active: return
         self.require('ctest')
-        self.suite(f'validation/{self.runtime}',lambda out:self.ctx.execute('correctness','--out',out/'correctness.csv','--failures',out/'failure'),reuse=False)
+        self.suite(f'validation/{self.runtime}',lambda out:self.ctx.execute('validate','--out',out/'correctness.csv','--failures',out/'failure'),reuse=False)
         rows=read_csv(self.run/'validation'/self.runtime/'correctness.csv');self.gates.add('correctness')
         print(f"E0 passed: {len(rows)} path/case rows, {sum(int(r['candidates']) for r in rows):,} candidates compared, zero mismatches")
 
@@ -255,8 +258,11 @@ class Campaign:
     def functional(self):
         if not (self.is_pilot or self.stage=='confirm-1'): print('Functional evidence belongs to pilot and confirm-1');return
         self.require('correctness')
-        self.suite('function',lambda out:functional.run(self.ctx,out,self.plan['functional_frames'],self.plan['seed']))
-        print(json.dumps({k:v for k,v in read_json(self.run/'function'/'manifest.json').items() if k in ('frames_per_condition','conditions','continuous_within_tolerance','max_candidate_disagreement','total_clipped_cells','all_cuda_paths_match')}))
+        def body(out):
+            (out/'inputs').mkdir();self.ctx.execute('function','--out',out,'--frames',self.plan['functional_frames'],'--seed',self.plan['seed'],'--keep',8)
+            function_stats.finish(out,self.plan['seed'],8)
+        self.suite('function',body)
+        print(json.dumps({k:v for k,v in read_json(self.run/'function'/'manifest.json').items() if k in ('frames_per_condition','conditions','continuous_within_tolerance','max_candidate_disagreement','total_clipped_cells','all_cuda_paths_match','numpy_rechecked_frames')}))
 
     def micro(self,group):
         if not self.active: return
@@ -276,7 +282,8 @@ class Campaign:
         if alias: return
         ladder=self.plan['loads'] if self.is_pilot else self.plan['ladders'][label]
         cap=self.plan.get('load_cap',self.plan['loads'][-1])
-        self.suite(name,lambda out:capacity_tools.search(self.ctx,label,config,ladder,cap,out))
+        write=lambda out:capacity_tools.search(self.ctx,label,config,ladder,cap,out)
+        self.suite(name,write)
 
     def capacity_streams(self):
         if not self.active: return
@@ -355,17 +362,21 @@ class Campaign:
 
     def figure_set(self,sessions=None,out=None):
         from figures import Figures
-        return Figures(sessions or [self.run],out or self.run/'figures',dict(run=self.stage,gpu=self.gpu_model or self.backend,source_tree=self.tree),show=self.display)
+        return Figures(sessions or [self.run],out or self.run/'figures',dict(run=self.stage,gpu=self.gpu_model or self.backend,source_tree=self.tree),show=self.display,banks=getattr(self,'bank_dir',None))
 
     def figure(self,*names):
+        """Plotting runs between suites, and a plotting failure never costs a measurement."""
         if not self.active: return
         figures=self.figure_set()
-        for name in names: getattr(figures,name)()
-        for item in figures.missing: print('Not plotted:',item)
+        for name in names: figures.draw(name)
+        absent=[i['name'] for i in figures.missing if 'FileNotFoundError' in i['reason'] or 'evidence missing' in i['reason']]
+        if absent: print('No evidence in this stage for:',', '.join(absent))
+        for item in figures.missing:
+            if item['name'] not in absent: print('Not plotted:',item)
 
     def figures(self):
         if not self.active: return
-        result=self.figure_set().all();print('Figures:',len(result.index),'missing:',result.missing)
+        result=self.figure_set().all(('telemetry','verdict_forest','session_capacity'));print('Figures:',len(result.index),'missing:',result.missing)
 
     def session_manifest(self,ledger):
         write_json(self.run/'config.resolved.json',self.plan)
@@ -399,12 +410,12 @@ class Campaign:
         """Freeze candidate for review. Nothing promotes it to confirmation automatically."""
         if not self.is_pilot: return None
         ledger=self.load();stages=self.capacity_index;folder=self.state/'frozen';(folder/'banks').mkdir(parents=True,exist_ok=True)
-        meta=bank_tools.generate_all(folder/'banks',self.plan,self.plan['confirm_seed'])
+        hashes=self.generate_banks(folder/'banks',self.plan['confirm_seed'])
         chosen=dict(self.stages,B4=stages['B4']['config'])
         calls={}
         for group in GROUPS: calls.update(read_json(self.run/group/'calls.json'))
         labels=('B0','B1','B2','B3','S1','S2','S4');pilot={k:stages[k]['capacity'] for k in labels}
-        frozen=freeze(self.plan,chosen,pilot,calls,sha(self.stage_dir()/'evidence.zip'),self.tree,self.gpu_model,{k:v['sha256'] for k,v in meta.items()})
+        frozen=freeze(self.plan,chosen,pilot,calls,sha(self.stage_dir()/'evidence.zip'),self.tree,self.gpu_model,hashes)
         frozen['timeline_load']=max(pilot['S2']['value'] or 8,8);validate_plan(frozen)
         path=folder/'confirm-plan.json';write_json(path,frozen)
         review=dict(frozen_plan_sha256=sha(path),stages=chosen,pilot_capacity=pilot,load_cap=frozen['load_cap'],gpu_model=self.gpu_model,warnings=self.warnings,
@@ -443,7 +454,7 @@ class Campaign:
         conclusion=stats.conclusion(summary,gpu);(summary_dir/'conclusion.txt').write_text(conclusion+'\n')
         for name in ('timing_summary.csv','capacity_summary.csv'):
             for d in dirs: shutil.copy2(d/'summary'/name,summary_dir/f'{d.name}-{name}')
-        figures=Figures(dirs,work/'figures',dict(run='confirmation '+'+'.join(d.name for d in dirs),gpu=gpu,source_tree=self.tree),show=self.display).all()
+        figures=Figures(dirs,work/'figures',dict(run='confirmation '+'+'.join(d.name for d in dirs),gpu=gpu,source_tree=self.tree),show=self.display).all(('verdict_forest','session_capacity'))
         mismatches=dict(sums=0,flags=0,lists=0)
         for d in dirs:
             for path in (d/'validation').glob('*/correctness.csv'):

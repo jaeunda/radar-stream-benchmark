@@ -1,8 +1,8 @@
 # Hypotheses and fixed comparisons
 
 Status: initial protocol; confirmation is not frozen. All thresholds below are design
-choices, not measured outcomes. `configs/confirm.json` deliberately has `frozen: false`
-and is rejected by the configuration loader until a reviewed pilot freeze is complete.
+choices, not measured outcomes. V4 writes a frozen confirmation plan only after the pilot,
+and confirmation starts only when a person approves that plan's hash.
 
 [![H1 through H4 connect block shape, sum reuse, compaction, and overlap to the main stream capacity hypothesis.](assets/diagrams/hypothesis_chain.png)](assets/diagrams/hypothesis_chain.svg)
 
@@ -10,7 +10,8 @@ and is rejected by the configuration loader until a reviewed pilot freeze is com
 |---|---|---|---|
 | H-main | Optimized capacity exceeds B0 | 256², 20 Hz, 10 ms, staggered arrival | M* ratio ≥ 1.5 in three sessions of the same GPU model |
 | H1 | 32 × 8 improves on 16 × 16 | Direct, 256², r = 6 | Time reduction ≥ 10%; paired 95% interval above zero |
-| H2 | SAT64/Direct ratio falls as radius grows | 512², r = 18; compare ratios at r = 3 and 18 | Total SAT64 time reduction ≥ 10%; paired interval above zero |
+| H2 trend | SAT64/Direct ratio falls as radius grows | 512², ratios at r = 3 and 18 | Paired interval of the ratio change below zero |
+| H2 gain | SAT64 is faster at large radius | 512², r = 18 | Total SAT64 time reduction ≥ 10%; paired interval above zero |
 | H3 | Sparse GPU compaction repays its overhead | 256², 0.1% whole-map density | Host-list return time reduction ≥ 10%; paired interval above zero |
 | H4 | Two streams increase capacity | Same algorithm and output, batch = 1 | M*(2)/M*(1) ≥ 1.1 |
 

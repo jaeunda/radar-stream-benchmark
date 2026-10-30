@@ -17,11 +17,10 @@ jobs:
         run: python3 tools/run_notebook.py --cuda-mode cpu
       - name: V2 standalone overlay, build, validation and export
         run: python3 tools/run_notebook.py --notebook notebooks/radar_stream_validation_v2.ipynb --cuda-mode cpu
-      - name: Reporting regression with plotting dependencies
+      - name: Plotting dependencies for v3 checks
         run: |
           python3 -m venv /tmp/rsb-report
           /tmp/rsb-report/bin/pip install 'matplotlib>=3.8,<4'
-          MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-report/bin/python tests/test_reporting.py
       - name: V3 visualization contracts and evidence-derived figures
         run: MPLBACKEND=Agg MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-report/bin/python tests/test_visualization_v3.py
       - name: V3 standalone visualization and final ZIP
@@ -32,18 +31,14 @@ jobs:
       - uses: actions/checkout@v4
       - name: Fixture backend build and tests
         run: |
-          cmake -S v4 -B build/v4 -G Ninja -DCMAKE_BUILD_TYPE=Release -DRSB_FIXTURE_BACKEND=ON
-          cmake --build build/v4 --parallel 2
-          ctest --test-dir build/v4 --output-on-failure
-      - name: Notebook matches the embedded source
-        run: |
-          python3 v4/tools/make_notebook.py
-          git diff --exit-code notebooks/radar_stream_validation_v4.ipynb
+          cmake --preset fixture-release
+          cmake --build --preset fixture-release
+          ctest --preset fixture-release
       - name: Whole campaign through the notebook on the fixture backend
         run: |
           python3 -m venv /tmp/rsb-v4
           /tmp/rsb-v4/bin/pip install 'numpy>=1.26,<3' 'pandas>=2.2,<4' 'matplotlib>=3.8,<4' 'python-pptx>=1,<2'
-          MPLBACKEND=Agg MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-v4/bin/python v4/tools/rehearse.py
+          MPLBACKEND=Agg MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-v4/bin/python tools/rehearse.py
   cuda-compile:
     runs-on: ubuntu-latest
     steps:
@@ -62,7 +57,3 @@ jobs:
           cmake --build build/cuda-compile --parallel 2
       - name: Host tests only; device validation requires a GPU session
         run: ctest --test-dir build/cuda-compile -LE gpu --output-on-failure
-      - name: Compile and link the v4 CUDA backend for Turing
-        run: |
-          cmake -S v4 -B build/v4-cuda -G Ninja -DCMAKE_BUILD_TYPE=Release -DRSB_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_CUDA_COMPILER="$RSB_CUDA_TOOLKIT/bin/nvcc" -DCUDAToolkit_ROOT="$RSB_CUDA_TOOLKIT"
-          cmake --build build/v4-cuda --parallel 2

@@ -17,6 +17,5 @@ The current smoke runner emits `scene.bin`, `config.json`, `reference.csv`,
 `candidates.json`, and `manifest.json`. Its `performance_valid` field is false.
 A failed check returns nonzero and does not produce a passed manifest.
 
-Performance suites will additionally require paired trial records, stage intervals,
-per-frame arrival and completion records, capacity boundaries, statistical summaries,
-and figure metadata. These datasets do not exist yet.
+A v4 campaign adds paired rounds, stage intervals, per-frame cohorts, capacity boundaries,
+statistical summaries, figures and `closure.json`. No such dataset exists yet.

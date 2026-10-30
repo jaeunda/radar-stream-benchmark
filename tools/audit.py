@@ -3,6 +3,7 @@ from pathlib import Path
 from plan import group_jobs
 from runner import read_csv, read_json, sha, write_json
 from stats import capacities
+from trials import capacity, summarize
 
 
 def session_audit(run,plan,binary_backend):
@@ -31,7 +32,13 @@ def session_audit(run,plan,binary_backend):
         for t in read_json(folder/'trials.json'):
             ok=t['scheduled']==t['completed']+t['dropped']+t['failed'] and sha(folder/t['file'])==t['sha256']
             if not ok: check(f"{name} M={t['load']} denominator and hash",False,t['file'])
-    check('all denominators and cohort hashes',not any(c['check'].endswith('denominator and hash') for c in checks))
+            # Python recomputes each C++ summary from the raw cohort.
+            again=summarize(read_csv(folder/t['file']),sensors=t['load'],duration_s=t['seconds'],burst=t['burst'])
+            if again['passed']!=t['passed'] or abs((again['p95_ms'] or 0)-(t['p95_ms'] or 0))>1e-6 or abs(again['miss_rate']-t['miss_rate'])>1e-9:
+                check(f"{name} M={t['load']} denominator and hash",False,'summary differs from raw cohort: '+t['file'])
+        again=capacity(read_json(folder/'trials.json'),plan.get('load_cap',plan['loads'][-1]),plan['boundary_repeats'])
+        if (again['status'],again['value'])!=(s['capacity']['status'],s['capacity']['value']): check(f'{name} capacity recomputed',False,again)
+    check('all denominators, cohort hashes and recomputed summaries',not any(c['check'].endswith('denominator and hash') or c['check'].endswith('capacity recomputed') for c in checks))
     check('capacity boundaries closed or censored',all(s['capacity']['status'] in ('maximum_tested_pass','lower_bound','no_confirmed_pass') for s in stages.values()),{k:s['capacity']['status'] for k,s in stages.items()})
     check('backend is CUDA',binary_backend=='cuda',binary_backend)
     timeline=run/'timeline'

@@ -46,11 +46,11 @@ template<bool Tiled> __global__ void stencil(const uint16_t* p, uint32_t* sums, 
         if(dy < -g || dy > g || dx < -g || dx > g)
             sum+=Tiled?tile[(ty+r+dy)*pitch+tx+r+dx]:p[(y+dy)*w+x+dx];
     if(sums) sums[i]=sum;
-    flags[i]=valid&&detect_quantized(p[i],sum,a);
+    flags[i]=valid&&detect_quantized(Tiled?uint16_t(tile[(ty+r)*pitch+tx+r]):p[i],sum,a);
 }
 // Each block scans one padded row, at most 1024 elements; Blelloch exclusive + input.
-template<class T> __global__ void rows(const T* in,uint64_t* out,int length,int padded) {
-    __shared__ uint64_t v[1024];
+template<class T,class U> __global__ void rows(const T* in,U* out,int length,int padded) {
+    __shared__ U v[1024];
     int row=blockIdx.x, t=threadIdx.x;
     for(int i=t;i<padded;i+=blockDim.x) v[i]=i<length?in[row*length+i]:0;
     __syncthreads();
@@ -63,24 +63,26 @@ template<class T> __global__ void rows(const T* in,uint64_t* out,int length,int 
     __syncthreads();
     for(int d=padded/2;d>=1;d/=2) {
         int i=(t+1)*2*d-1;
-        if(i<padded) { uint64_t z=v[i-d]; v[i-d]=v[i]; v[i]+=z; }
+        if(i<padded) { U z=v[i-d]; v[i-d]=v[i]; v[i]+=z; }
         __syncthreads();
     }
     for(int i=t;i<length;i+=blockDim.x) out[row*length+i]=v[i]+in[row*length+i];
 }
-__global__ void transpose(const uint64_t* in,uint64_t* out,int h,int w,int pad) {
-    extern __shared__ uint64_t tile64[];
+template<class U> __global__ void transpose(const U* in,U* out,int h,int w,int pad) {
+    extern __shared__ uint64_t tile_words[];
+    U* tile64=reinterpret_cast<U*>(tile_words); // One extern name serves both element widths.
     int x=blockIdx.x*32+threadIdx.x, y=blockIdx.y*32+threadIdx.y, pitch=32+pad;
     for(int j=0;j<32;j+=8) if(x<w&&y+j<h) tile64[(threadIdx.y+j)*pitch+threadIdx.x]=in[(y+j)*w+x];
     __syncthreads();
     x=blockIdx.y*32+threadIdx.x; y=blockIdx.x*32+threadIdx.y;
     for(int j=0;j<32;j+=8) if(x<h&&y+j<w) out[(y+j)*h+x]=tile64[threadIdx.x*pitch+threadIdx.y+j];
 }
-__device__ uint64_t at(const uint64_t* s,int h,int y,int x) { return (x<0||y<0)?0:s[x*h+y]; }
-__device__ uint64_t box(const uint64_t* s,int h,int y,int x,int r) {
+// U=uint32_t is SAT32-mod: unsigned wraparound stays exact because every box sum < 2^32.
+template<class U> __device__ U at(const U* s,int h,int y,int x) { return (x<0||y<0)?0:s[x*h+y]; }
+template<class U> __device__ U box(const U* s,int h,int y,int x,int r) {
     return (at(s,h,y+r,x+r)-at(s,h,y-r-1,x+r))-(at(s,h,y+r,x-r-1)-at(s,h,y-r-1,x-r-1));
 }
-__global__ void query(const uint16_t* p,const uint64_t* s,uint32_t* sums,uint8_t* flags,
+template<class U> __global__ void query(const uint16_t* p,const U* s,uint32_t* sums,uint8_t* flags,
                       int h,int w,int g,int r,uint64_t a) {
     int i=blockIdx.x*blockDim.x+threadIdx.x;
     if(i>=h*w) return;
@@ -129,62 +131,77 @@ bool ready(cudaEvent_t e) { auto s=cudaEventQuery(e); if(s==cudaErrorNotReady) r
 }
 struct Pipeline::Impl {
     HostTimes host;
-    Config c; PipelineOptions o; size_t n; int state=0; bool flags_prepared=false;
+    Config c; PipelineOptions o; size_t n; int k=1,active=1,state=0; bool flags_prepared=false;
     void return_output();
+    template<class U> void detect_sat(int frame,U* row_p,U* trans_p,U* sat_p);
     Memory<uint16_t> input; Memory<uint16_t,true> host_input;
     Memory<uint8_t> flags; Memory<uint8_t,true> host_flags;
     Memory<uint32_t> sums,values,offsets,list,count,block_totals,block_offsets;
     Memory<uint32_t,true> host_sums,host_list,host_count;
-    Memory<uint64_t> row,trans,sat;
-    Event start,uploaded,detected,compacted,count_done,list_started,finished;
+    Memory<uint64_t> row,trans,sat; Memory<uint32_t> row32,trans32,sat32;
+    Event start,uploaded,detected,compacted,count_done,list_started,finished,rows_done,transposed,scanned;
     cudaEvent_t epoch=nullptr;
     Stream stream; // destroyed first, before storage/events
-    Impl(Config config,PipelineOptions options):c(config),o(options),n(size_t(c.height)*c.width) {
+    Impl(Config config,PipelineOptions options):c(config),o(options),n(size_t(c.height)*c.width),k(options.batch_frames) {
         c.validate();
-        if(o.block_x<1||o.block_y<1||o.block_x>1024||o.block_y>1024||o.block_x*o.block_y>1024||o.padding<0||o.padding>1)
-            throw std::invalid_argument("Invalid block or padding");
-        input.allocate(n); host_input.allocate(n); flags.allocate(n); host_flags.allocate(n);
-        host_list.allocate(n); host_count.allocate(1);
-        if(o.diagnostic) { sums.allocate(n); host_sums.allocate(n); }
+        if(o.block_x<1||o.block_y<1||o.block_x>1024||o.block_y>1024||o.block_x*o.block_y>1024||o.padding<0||o.padding>1||k<1||k>8)
+            throw std::invalid_argument("Invalid block, padding or batch");
+        input.allocate(n*k); host_input.allocate(n*k); flags.allocate(n*k); host_flags.allocate(n*k);
+        host_list.allocate(n*k); host_count.allocate(k);
+        if(o.diagnostic) { sums.allocate(n*k); host_sums.allocate(n*k); }
         if(o.algorithm==Algorithm::shared) {
             int limit=0,dev=0; ck(cudaGetDevice(&dev)); ck(cudaDeviceGetAttribute(&limit,cudaDevAttrMaxSharedMemoryPerBlock,dev));
             if(4*(o.block_x+2*c.radius()+o.padding)*(o.block_y+2*c.radius())>limit)
                 throw std::invalid_argument("Shared tile exceeds device limit");
         }
         if(o.algorithm==Algorithm::sat64) { row.allocate(n); trans.allocate(n); sat.allocate(n); }
+        if(o.algorithm==Algorithm::sat32) { row32.allocate(n); trans32.allocate(n); sat32.allocate(n); }
         if(o.output==Output::compact) {
-            values.allocate(n); offsets.allocate(n); list.allocate(n); count.allocate(1);
+            values.allocate(n); offsets.allocate(n); list.allocate(n*k); count.allocate(k);
             block_totals.allocate((n+1023)/1024);block_offsets.allocate((n+1023)/1024);
         }
     }
 };
 Pipeline::Pipeline(Config c,PipelineOptions o):impl(new Impl(c,o)) {}
 Pipeline::~Pipeline()=default;
-void Pipeline::submit(const std::vector<uint16_t>& p) {
+void Pipeline::submit(const std::vector<uint16_t>& p) { submit_batch({&p}); }
+template<class U> void Pipeline::Impl::detect_sat(int f,U* row_p,U* trans_p,U* sat_p) {
+    auto s=stream.s; bool marks=o.stage_events&&k==1;
+    rows<<<c.height,512,0,s>>>(input.p+f*n,row_p,c.width,padded(c.width));
+    if(marks) ck(cudaEventRecord(rows_done.e,s));
+    transpose<U><<<dim3((c.width+31)/32,(c.height+31)/32),dim3(32,8),32*(32+o.padding)*sizeof(U),s>>>(row_p,trans_p,c.height,c.width,o.padding);
+    if(marks) ck(cudaEventRecord(transposed.e,s));
+    rows<<<c.width,512,0,s>>>(trans_p,sat_p,c.height,padded(c.height));
+    if(marks) ck(cudaEventRecord(scanned.e,s));
+    query<U><<<(n+255)/256,256,0,s>>>(input.p+f*n,sat_p,sums.p?sums.p+f*n:nullptr,flags.p+f*n,c.height,c.width,c.guard,c.radius(),c.coefficient);
+}
+void Pipeline::submit_batch(const std::vector<const std::vector<uint16_t>*>& frames) {
     auto& v=*impl; if(v.state) throw std::logic_error("Slot still owned by previous frame");
-    if(p.size()!=v.n) throw std::invalid_argument("Input size mismatch");
+    if(frames.empty()||int(frames.size())>v.k) throw std::invalid_argument("Batch size out of range");
+    for(auto p:frames) if(p->size()!=v.n) throw std::invalid_argument("Input size mismatch");
     v.flags_prepared=false;
     v.state=1; // poison slot on launch failure; never silently reuse pending work
+    v.active=frames.size();
     v.host={};
-    std::memcpy(v.host_input.p,p.data(),v.n*2);
+    for(int f=0;f<v.active;++f) std::memcpy(v.host_input.p+f*v.n,frames[f]->data(),v.n*2);
     v.host.pack_done_ns=host_now();
     auto s=v.stream.s; auto c=v.c; auto o=v.o;
     if(v.epoch) ck(cudaStreamWaitEvent(s,v.epoch));
     v.host.submit_ns=host_now();
     ck(cudaEventRecord(v.start.e,s));
-    ck(cudaMemcpyAsync(v.input.p,v.host_input.p,v.n*2,cudaMemcpyHostToDevice,s));
+    ck(cudaMemcpyAsync(v.input.p,v.host_input.p,v.active*v.n*2,cudaMemcpyHostToDevice,s));
     ck(cudaEventRecord(v.uploaded.e,s));
-    if(o.algorithm==Algorithm::sat64) {
-        rows<<<c.height,512,0,s>>>(v.input.p,v.row.p,c.width,padded(c.width));
-        transpose<<<dim3((c.width+31)/32,(c.height+31)/32),dim3(32,8),32*(32+o.padding)*8,s>>>(v.row.p,v.trans.p,c.height,c.width,o.padding);
-        rows<<<c.width,512,0,s>>>(v.trans.p,v.sat.p,c.height,padded(c.height));
-        query<<<(v.n+255)/256,256,0,s>>>(v.input.p,v.sat.p,v.sums.p,v.flags.p,c.height,c.width,c.guard,c.radius(),c.coefficient);
-    } else {
-        bool shared=o.algorithm==Algorithm::shared;
-        size_t bytes=shared?4*(o.block_x+2*c.radius()+o.padding)*(o.block_y+2*c.radius()):0;
-        dim3 grid((c.width+o.block_x-1)/o.block_x,(c.height+o.block_y-1)/o.block_y),block(o.block_x,o.block_y);
-        if(shared) stencil<true><<<grid,block,bytes,s>>>(v.input.p,v.sums.p,v.flags.p,c.height,c.width,c.guard,c.radius(),c.coefficient,o.padding);
-        else stencil<false><<<grid,block,0,s>>>(v.input.p,v.sums.p,v.flags.p,c.height,c.width,c.guard,c.radius(),c.coefficient,o.padding);
+    for(int f=0;f<v.active;++f) {
+        uint32_t* sums_p=v.sums.p?v.sums.p+f*v.n:nullptr; auto in=v.input.p+f*v.n; auto out=v.flags.p+f*v.n;
+        if(o.algorithm==Algorithm::sat64) v.detect_sat(f,v.row.p,v.trans.p,v.sat.p);
+        else if(o.algorithm==Algorithm::sat32) v.detect_sat(f,v.row32.p,v.trans32.p,v.sat32.p);
+        else {
+            bool shared=o.algorithm==Algorithm::shared;
+            size_t bytes=shared?4*(o.block_x+2*c.radius()+o.padding)*(o.block_y+2*c.radius()):0;
+            dim3 grid((c.width+o.block_x-1)/o.block_x,(c.height+o.block_y-1)/o.block_y),block(o.block_x,o.block_y);
+            if(shared) stencil<true><<<grid,block,bytes,s>>>(in,sums_p,out,c.height,c.width,c.guard,c.radius(),c.coefficient,o.padding);
+            else stencil<false><<<grid,block,0,s>>>(in,sums_p,out,c.height,c.width,c.guard,c.radius(),c.coefficient,o.padding);
+        }
     }
     ck(cudaGetLastError()); ck(cudaEventRecord(v.detected.e,s));
     v.return_output();
@@ -192,15 +209,17 @@ void Pipeline::submit(const std::vector<uint16_t>& p) {
 void Pipeline::Impl::return_output() {
     auto& v=*this; auto s=v.stream.s;
     if(v.o.output==Output::compact) {
-        widen<<<(v.n+255)/256,256,0,s>>>(v.flags.p,v.values.p,v.n);
-        exclusive_scan(v.values.p,v.offsets.p,v.block_totals.p,v.block_offsets.p,v.n,s);
-        scatter<<<(v.n+255)/256,256,0,s>>>(v.flags.p,v.offsets.p,v.list.p,v.count.p,v.n);
+        for(int f=0;f<v.active;++f) {
+            widen<<<(v.n+255)/256,256,0,s>>>(v.flags.p+f*v.n,v.values.p,v.n);
+            exclusive_scan(v.values.p,v.offsets.p,v.block_totals.p,v.block_offsets.p,v.n,s);
+            scatter<<<(v.n+255)/256,256,0,s>>>(v.flags.p+f*v.n,v.offsets.p,v.list.p+f*v.n,v.count.p+f,v.n);
+        }
         ck(cudaGetLastError());
         ck(cudaEventRecord(v.compacted.e,s));
-        ck(cudaMemcpyAsync(v.host_count.p,v.count.p,4,cudaMemcpyDeviceToHost,s));
+        ck(cudaMemcpyAsync(v.host_count.p,v.count.p,v.active*4,cudaMemcpyDeviceToHost,s));
         ck(cudaEventRecord(v.count_done.e,s));
     } else {
-        ck(cudaMemcpyAsync(v.host_flags.p,v.flags.p,v.n,cudaMemcpyDeviceToHost,s));
+        ck(cudaMemcpyAsync(v.host_flags.p,v.flags.p,v.active*v.n,cudaMemcpyDeviceToHost,s));
         ck(cudaEventRecord(v.finished.e,s)); v.state=2;
     }
 }
@@ -217,7 +236,7 @@ void Pipeline::prepare_flags(const std::vector<uint8_t>& flags) {
 void Pipeline::submit_return() {
     auto& v=*impl;
     if(v.state || !v.flags_prepared) throw std::logic_error("Prepare flags on an idle slot first");
-    v.state=1;
+    v.state=1; v.active=1; v.host={}; v.host.submit_ns=host_now();
     ck(cudaEventRecord(v.start.e,v.stream.s));
     ck(cudaEventRecord(v.uploaded.e,v.stream.s));
     ck(cudaEventRecord(v.detected.e,v.stream.s));
@@ -230,26 +249,35 @@ bool Pipeline::poll() {
     if(v.state==1) {
         if(!ready(v.count_done.e)) return false;
         v.host.count_observed_ns=host_now();
-        if(*v.host_count.p>v.n) throw std::runtime_error("Invalid compact count");
+        for(int f=0;f<v.active;++f) if(v.host_count.p[f]>v.n) throw std::runtime_error("Invalid compact count");
         ck(cudaEventRecord(v.list_started.e,v.stream.s));
-        if(*v.host_count.p) ck(cudaMemcpyAsync(v.host_list.p,v.list.p,*v.host_count.p*4,cudaMemcpyDeviceToHost,v.stream.s));
+        for(int f=0;f<v.active;++f)
+            if(v.host_count.p[f]) ck(cudaMemcpyAsync(v.host_list.p+f*v.n,v.list.p+f*v.n,v.host_count.p[f]*4,cudaMemcpyDeviceToHost,v.stream.s));
         ck(cudaEventRecord(v.finished.e,v.stream.s)); v.state=2;
     }
     return ready(v.finished.e);
 }
-Detection Pipeline::take() {
+std::vector<Detection> Pipeline::take_batch() {
     auto& v=*impl; if(!poll()) throw std::logic_error("Frame is not Host ready");
-    Detection out;
-    if(v.o.output==Output::compact) out.indices.assign(v.host_list.p,v.host_list.p+*v.host_count.p);
-    else { for(uint32_t i=0;i<v.n;++i) if(v.host_flags.p[i]) out.indices.push_back(i); }
+    std::vector<Detection> out(v.active);
+    for(int f=0;f<v.active;++f) {
+        if(v.o.output==Output::compact) out[f].indices.assign(v.host_list.p+f*v.n,v.host_list.p+f*v.n+v.host_count.p[f]);
+        else { auto p=v.host_flags.p+f*v.n; for(uint32_t i=0;i<v.n;++i) if(p[i]) out[f].indices.push_back(i); }
+    }
     if(v.o.diagnostic) {
-        ck(cudaMemcpyAsync(v.host_sums.p,v.sums.p,v.n*4,cudaMemcpyDeviceToHost,v.stream.s));
-        ck(cudaMemcpyAsync(v.host_flags.p,v.flags.p,v.n,cudaMemcpyDeviceToHost,v.stream.s));
+        ck(cudaMemcpyAsync(v.host_sums.p,v.sums.p,v.active*v.n*4,cudaMemcpyDeviceToHost,v.stream.s));
+        ck(cudaMemcpyAsync(v.host_flags.p,v.flags.p,v.active*v.n,cudaMemcpyDeviceToHost,v.stream.s));
         ck(cudaStreamSynchronize(v.stream.s));
-        out.sums.assign(v.host_sums.p,v.host_sums.p+v.n);
-        out.flags.assign(v.host_flags.p,v.host_flags.p+v.n);
+        for(int f=0;f<v.active;++f) {
+            out[f].sums.assign(v.host_sums.p+f*v.n,v.host_sums.p+(f+1)*v.n);
+            out[f].flags.assign(v.host_flags.p+f*v.n,v.host_flags.p+(f+1)*v.n);
+        }
     }
     v.state=0; return out;
+}
+Detection Pipeline::take() {
+    if(impl->active!=1) throw std::logic_error("Use take_batch for a multi-frame batch");
+    return std::move(take_batch().front());
 }
 HostTimes Pipeline::host_times() const { return impl->host; }
 StageTimes Pipeline::times() const {
@@ -261,6 +289,12 @@ StageTimes Pipeline::times() const {
         ck(cudaEventElapsedTime(&t.compact_ms,v.detected.e,v.compacted.e));
         ck(cudaEventElapsedTime(&t.count_d2h_ms,v.compacted.e,v.count_done.e));
         ck(cudaEventElapsedTime(&t.list_d2h_ms,v.list_started.e,v.finished.e));
+    }
+    if(v.o.stage_events&&v.k==1&&(v.o.algorithm==Algorithm::sat64||v.o.algorithm==Algorithm::sat32)) {
+        ck(cudaEventElapsedTime(&t.sat_rows_ms,v.uploaded.e,v.rows_done.e));
+        ck(cudaEventElapsedTime(&t.sat_transpose_ms,v.rows_done.e,v.transposed.e));
+        ck(cudaEventElapsedTime(&t.sat_scan_ms,v.transposed.e,v.scanned.e));
+        ck(cudaEventElapsedTime(&t.sat_query_ms,v.scanned.e,v.detected.e));
     }
     if(v.epoch) {
         ck(cudaEventElapsedTime(&t.gpu_start_ms,v.epoch,v.start.e));
@@ -282,8 +316,11 @@ Resources Pipeline::resources() const {
     int threads=v.o.block_x*v.o.block_y;
     r.dynamic_shared_bytes=v.o.algorithm==Algorithm::shared?4*(v.o.block_x+2*v.c.radius()+v.o.padding)*(v.o.block_y+2*v.c.radius()):0;
     if(v.o.algorithm==Algorithm::sat64) {
-        ck(cudaFuncGetAttributes(&attr,query));
-        ck(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&r.active_blocks_per_sm,query,256,0));
+        ck(cudaFuncGetAttributes(&attr,query<uint64_t>));
+        ck(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&r.active_blocks_per_sm,query<uint64_t>,256,0));
+    } else if(v.o.algorithm==Algorithm::sat32) {
+        ck(cudaFuncGetAttributes(&attr,query<uint32_t>));
+        ck(cudaOccupancyMaxActiveBlocksPerMultiprocessor(&r.active_blocks_per_sm,query<uint32_t>,256,0));
     } else {
         if(v.o.algorithm==Algorithm::shared) {
             ck(cudaFuncGetAttributes(&attr,stencil<true>));
@@ -294,13 +331,23 @@ Resources Pipeline::resources() const {
         }
     }
     r.registers=attr.numRegs;r.static_shared_bytes=attr.sharedSizeBytes;
-    r.device_bytes=3*v.n+(v.o.diagnostic?4*v.n:0)+(v.o.algorithm==Algorithm::sat64?24*v.n:0);
-    if(v.o.output==Output::compact) r.device_bytes+=12*v.n+4+8*((v.n+1023)/1024);
-    r.pinned_bytes=7*v.n+4+(v.o.diagnostic?4*v.n:0);
+    r.device_bytes=3*v.n*v.k+(v.o.diagnostic?4*v.n*v.k:0)+(v.o.algorithm==Algorithm::sat64?24*v.n:0)+(v.o.algorithm==Algorithm::sat32?12*v.n:0);
+    if(v.o.output==Output::compact) r.device_bytes+=8*v.n+4*v.n*v.k+4*v.k+8*((v.n+1023)/1024);
+    r.pinned_bytes=7*v.n*v.k+4*v.k+(v.o.diagnostic?4*v.n*v.k:0);
     return r;
 }
 Detection cuda_detect(const std::vector<uint16_t>& p,const Config& c,PipelineOptions o) {
     o.diagnostic=true; Pipeline v(c,o); v.submit(p); while(!v.poll()) {} return v.take();
+}
+std::string environment_json() {
+    int dev=0,driver=0,runtime=0; cudaDeviceProp p{};
+    ck(cudaGetDevice(&dev)); ck(cudaGetDeviceProperties(&p,dev));
+    ck(cudaDriverGetVersion(&driver)); ck(cudaRuntimeGetVersion(&runtime));
+    return std::string("{\"backend\":\"cuda\",\"name\":\"")+p.name+"\",\"compute_capability\":\""+std::to_string(p.major)+"."+std::to_string(p.minor)+
+        "\",\"multiprocessors\":"+std::to_string(p.multiProcessorCount)+",\"total_memory_bytes\":"+std::to_string(p.totalGlobalMem)+
+        ",\"shared_per_block_bytes\":"+std::to_string(p.sharedMemPerBlock)+",\"shared_per_sm_bytes\":"+std::to_string(p.sharedMemPerMultiprocessor)+
+        ",\"max_threads_per_block\":"+std::to_string(p.maxThreadsPerBlock)+",\"async_engine_count\":"+std::to_string(p.asyncEngineCount)+
+        ",\"concurrent_kernels\":"+std::to_string(p.concurrentKernels)+",\"driver_version\":"+std::to_string(driver)+",\"runtime_version\":"+std::to_string(runtime)+"}";
 }
 void cuda_validate_primitives() {
     Stream stream;
@@ -318,9 +365,9 @@ void cuda_validate_primitives() {
     }
     for(auto dims:{std::pair<int,int>{65,97},{257,259},{1024,1024}}) {
         int h=dims.first,w=dims.second,n=h*w;
-        Memory<uint16_t> input;Memory<uint64_t> row,trans,sat;
-        input.allocate(n);row.allocate(n);trans.allocate(n);sat.allocate(n);
-        std::vector<uint16_t> p(n);std::vector<uint64_t> expected(n),actual(n);
+        Memory<uint16_t> input;Memory<uint64_t> row,trans,sat;Memory<uint32_t> row32,trans32,sat32;
+        input.allocate(n);row.allocate(n);trans.allocate(n);sat.allocate(n);row32.allocate(n);trans32.allocate(n);sat32.allocate(n);
+        std::vector<uint16_t> p(n);std::vector<uint64_t> expected(n),actual(n);std::vector<uint32_t> actual32(n);
         for(int i=0;i<n;++i) p[i]=h==1024?65535:uint16_t((i*17)%65536);
         for(int y=0;y<h;++y) {uint64_t running=0;for(int x=0;x<w;++x) {
             running+=p[y*w+x];expected[y*w+x]=running+(y?expected[(y-1)*w+x]:0);
@@ -328,12 +375,18 @@ void cuda_validate_primitives() {
         ck(cudaMemcpyAsync(input.p,p.data(),n*2,cudaMemcpyHostToDevice,stream.s));
         for(int pad:{0,1}) {
             rows<<<h,512,0,stream.s>>>(input.p,row.p,w,padded(w));
-            transpose<<<dim3((w+31)/32,(h+31)/32),dim3(32,8),32*(32+pad)*8,stream.s>>>(row.p,trans.p,h,w,pad);
+            transpose<uint64_t><<<dim3((w+31)/32,(h+31)/32),dim3(32,8),32*(32+pad)*8,stream.s>>>(row.p,trans.p,h,w,pad);
             rows<<<w,512,0,stream.s>>>(trans.p,sat.p,h,padded(h));
+            rows<<<h,512,0,stream.s>>>(input.p,row32.p,w,padded(w));
+            transpose<uint32_t><<<dim3((w+31)/32,(h+31)/32),dim3(32,8),32*(32+pad)*4,stream.s>>>(row32.p,trans32.p,h,w,pad);
+            rows<<<w,512,0,stream.s>>>(trans32.p,sat32.p,h,padded(h));
             ck(cudaGetLastError());
-            ck(cudaMemcpyAsync(actual.data(),sat.p,n*8,cudaMemcpyDeviceToHost,stream.s));ck(cudaStreamSynchronize(stream.s));
-            for(int y=0;y<h;++y) for(int x=0;x<w;++x)
+            ck(cudaMemcpyAsync(actual.data(),sat.p,n*8,cudaMemcpyDeviceToHost,stream.s));
+            ck(cudaMemcpyAsync(actual32.data(),sat32.p,n*4,cudaMemcpyDeviceToHost,stream.s));ck(cudaStreamSynchronize(stream.s));
+            for(int y=0;y<h;++y) for(int x=0;x<w;++x) {
                 if(actual[x*h+y]!=expected[y*w+x]) throw std::runtime_error("Transposed SAT coordinate mismatch");
+                if(actual32[x*h+y]!=uint32_t(expected[y*w+x])) throw std::runtime_error("SAT32-mod residue mismatch");
+            }
         }
     }
 }

@@ -1,18 +1,22 @@
 #pragma once
 #include "rsb/types.hpp"
 #include <memory>
+#include <string>
 namespace rsb {
-enum class Algorithm { direct, shared, sat64 };
+enum class Algorithm { direct, shared, sat64, sat32 };
 enum class Output { flags_cpu, compact };
 struct PipelineOptions {
     Algorithm algorithm = Algorithm::direct;
     Output output = Output::flags_cpu;
     int block_x = 16, block_y = 16, padding = 0;
     bool diagnostic = false; // Copy sums/flags only for correctness validation.
+    int batch_frames = 1;    // Frames sharing one H2D/D2H; 1 is the primary contract.
+    bool stage_events = false; // Separate diagnostic SAT stage intervals.
 };
 struct HostTimes { long long pack_done_ns=0, submit_ns=0, count_observed_ns=0; };
 struct StageTimes {
     float h2d_ms=0, detection_ms=0, return_ms=0, compact_ms=0, count_d2h_ms=0, list_d2h_ms=0;
+    float sat_rows_ms=0, sat_transpose_ms=0, sat_scan_ms=0, sat_query_ms=0;
     float gpu_start_ms=0, gpu_uploaded_ms=0, gpu_detected_ms=0, gpu_finished_ms=0;
 };
 struct Resources {
@@ -39,10 +43,12 @@ public:
     Pipeline(const Pipeline&) = delete;
     Pipeline& operator=(const Pipeline&) = delete;
     void submit(const std::vector<std::uint16_t>&);
+    void submit_batch(const std::vector<const std::vector<std::uint16_t>*>&); // 1..batch_frames.
     void prepare_flags(const std::vector<std::uint8_t>&); // Output-only microbenchmark setup.
     void submit_return();
     bool poll();
     Detection take();
+    std::vector<Detection> take_batch();
     StageTimes times() const;
     HostTimes host_times() const;
     Resources resources() const;
@@ -53,4 +59,5 @@ private:
 };
 void cuda_validate_primitives(); // Exact prefix offsets and transposed SAT coordinates.
 Detection cuda_detect(const std::vector<std::uint16_t>&, const Config&, PipelineOptions);
+std::string environment_json(); // Backend identity and device limits, as one JSON object.
 }
