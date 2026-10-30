@@ -37,7 +37,7 @@ H1–H4 meet their session-level pilot criteria. The numerical main target is me
 
 ## Evidence and provenance
 
-[Published evidence](../../results/cuda-20261030/README.md) retains all original PNG/SVG/PDF figures without regeneration. The full supplied ZIP remains local; its SHA-256 and independent publication checks are recorded in `verification.json`. Published tables and microbenchmark rows accompany the figures. Large input banks and per-frame cohorts remain in the supplied ZIP, so the published subset alone cannot rerun the full cohort audit. The archive's `audit.json` is an original run artifact, not a claim that this publication independently reran every audit.
+[Published evidence](../../results/cuda-20261030/README.md) retains all supplied original figures (35 PNG, 35 SVG and 10 PDF files) without regeneration. The full supplied ZIP remains local; its SHA-256 and independent publication checks are recorded in `verification.json`. Published tables and microbenchmark rows accompany the figures. Large input banks and per-frame cohorts remain in the supplied ZIP, so the published subset alone cannot rerun the full cohort audit. The archive's `audit.json` is an original run artifact, not a claim that this publication independently reran every audit.
 
 ![fig01_scene](../../results/cuda-20261030/figures/fig01_scene.png)
 
@@ -58,4 +58,3 @@ H1–H4 meet their session-level pilot criteria. The numerical main target is me
 ![fig09_capacity](../../results/cuda-20261030/figures/fig09_capacity.png)
 
 ![s24-verdicts](../../results/cuda-20261030/figures/s24-verdicts.png)
-
