@@ -57,8 +57,28 @@ CUDA configuration fails if the toolkit is unavailable. The Direct test compares
 flags, and ordered lists with the CPU reference. Its synchronous allocation and copy
 wrapper is a correctness harness; it is not the pinned, preallocated B0 timing pipeline.
 
-The [notebook](notebooks/radar_stream_benchmark.ipynb) runs the same reference experiment
-from an existing checkout and can enable CUDA checks in a GPU runtime.
+### Run in Google Colab
+
+Download the [notebook](notebooks/radar_stream_benchmark.ipynb), upload that single
+file to [Google Colab](https://colab.research.google.com/), connect a runtime, and
+choose **Runtime → Run all**. No local repository, input dataset, credentials, or
+Drive mount is needed. The notebook embeds a verified source snapshot at commit
+`330322d523353daf598de4af8b3f8ffd773e5b43`, verifies its checksum and commit, prepares
+build tools, compiles, runs tests, and validates a generated scene. Repository access
+is unnecessary; internet is only needed to install missing build tools.
+
+`CUDA_MODE="auto"` uses CPU validation without a GPU and adds CUDA Direct checks
+when a GPU and toolkit are available. Request a GPU through **Runtime → Change
+runtime type**. `CUDA_MODE="cuda"` requires CUDA; compilation or correctness failures
+stop the run. `CUDA_MODE="cpu"` explicitly selects CPU checks. GPU performance suites
+are still unimplemented.
+
+Each execution creates an isolated workspace and offers a ZIP download containing
+source, exact input/configuration, outputs, environment, build/test logs, and hashes.
+Save the ZIP before ending the runtime. The embedded snapshot includes committed files
+only. The notebook pins experiment source separately from the notebook revision, so later repository changes cannot silently change the
+experiment. See the [reproduction protocol](docs/reproduction.md) for the evidence
+layout, local execution, and limitations.
 
 ## Results
 

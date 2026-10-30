@@ -13,3 +13,5 @@ jobs:
         run: ctest --preset cpu-release
       - name: Independent reference check
         run: python3 tools/smoke.py --out results/ci-smoke
+      - name: Standalone notebook from an isolated workspace
+        run: python3 tools/run_notebook.py --cuda-mode cpu
