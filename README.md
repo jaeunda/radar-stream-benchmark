@@ -10,7 +10,7 @@ The input is a prepared linear power map; the output is a candidate list availab
 
 V2 adds Direct/Shared Tile/SAT64, stable candidate compaction, preallocated pinned
 stream slots, replay and experiment runners. CPU checks pass and all CUDA targets compile/link with CUDA 13.0.88; the new
-paths still require device validation. Full v2 completion also requires
+paths passed the recorded T4 CTest suites in the [v3 analysis](docs/analysis/v3-t4-20261030.md). Full v2 completion also requires
 the remaining experiments and three same-model GPU sessions. See [v2 status](docs/validation-v2.md).
 
 ## Hypothesis
@@ -93,7 +93,7 @@ No GPU timings, capacity estimates, or hypothesis verdicts have been measured.
 zero CPU scene mismatches and identifies missing positive coverage in the original
 CUDA tests. [V2 implementation and experiments](docs/validation-v2.md) repairs that gap and
 provides a [separate standalone notebook](notebooks/radar_stream_validation_v2.ipynb).
-V2 CPU checks pass locally; a new GPU run is still required.
+The [v3 T4 analysis](docs/analysis/v3-t4-20261030.md) records 8/8 CTest passes, independently verifies the CPU smoke output, and includes all six figure sets with a comparison against the initial design. Functional CUDA replay and GPU performance experiments remain outstanding.
 [Experiment records](docs/results.md) distinguish correctness evidence from performance
 results. Figures will be generated from measured files, accompanied by source hashes,
 sample counts, units, and GPU/session identifiers.

@@ -35,7 +35,7 @@ identity. Continuous-noise Pfa validation and quantized Pfa validation are separ
 Global Direct reads each training window. Shared Tile cooperatively loads the halo
 before a block-wide barrier; threads outside the valid CUT region still participate.
 SAT64 includes row scan, transpose, second scan, and query. Its preparation is charged
-to each frame. Shared and SAT paths remain planned experiments.
+to each frame. Shared and SAT paths are implemented in `src/cuda/pipeline.cu`; the recorded v3 T4 correctness suites pass, while performance comparisons remain unmeasured.
 
 Full Flag returns all flags and constructs a host list. Compact uses stable scan and
 scatter, and includes count transfer, host count observation, and the variable-length

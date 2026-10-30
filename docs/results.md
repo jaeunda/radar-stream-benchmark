@@ -1,5 +1,7 @@
 # Experiment records
 
+Latest: [V3 T4 result analysis and initial-design comparison](analysis/v3-t4-20261030.md), including all six inspected figure sets. The recorded CUDA suites pass; functional CUDA replay and performance experiments remain unmeasured in this run. Historical status statements below describe their respective runs.
+
 No GPU performance results are available. Hypotheses H1–H4 and H-main are untested.
 CPU smoke output verifies the calculation contract; it does not measure CUDA speed.
 

@@ -1,5 +1,7 @@
 # V3: inline figures on the unchanged v2 experiments
 
+See the [public v3 analysis](analysis/v3-t4-20261030.md) for all six inspected figures, result interpretation, and comparison with the initial design.
+
 The [2026-10-30 Tesla T4 evidence](../results/validation-v3-t4-20261030/README.md)
 verifies a default v3 run: 8/8 recorded CTest passes and all six figure sets,
 including their plotted data and source hashes. It contains no optional functional
