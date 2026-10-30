@@ -1,0 +1,11 @@
+{
+  "status": "unselected",
+  "baseline": "base.json",
+  "stages": {
+    "B0": "Direct 16x16, full flags, pinned, one stream",
+    "B1": null,
+    "B2": null,
+    "B3": null,
+    "B4": null
+  }
+}

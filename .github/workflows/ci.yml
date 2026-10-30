@@ -1,0 +1,15 @@
+name: Reference contracts
+on: [push, pull_request]
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset cpu-release
+      - name: Build
+        run: cmake --build --preset cpu-release
+      - name: Validate
+        run: ctest --preset cpu-release
+      - name: Independent reference check
+        run: python3 tools/smoke.py --out results/ci-smoke

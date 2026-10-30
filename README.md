@@ -1,0 +1,71 @@
+# Radar Stream Benchmark
+
+**How many radar power-map streams can a GPU process before detection results miss their deadline?**
+
+This experiment compares CUDA memory reuse, candidate compaction, and frame overlap for
+2D CA-CFAR detection. Every configuration must return the same ordered candidate list.
+The input is a prepared linear power map; the output is a candidate list available on the host.
+
+[![Detection pipeline: three local-sum algorithms produce identical flags; two return paths produce the same ordered host list.](docs/assets/diagrams/pipeline.png)](docs/assets/diagrams/pipeline.svg)
+
+The diagram describes the planned comparison. The current executable provides the CPU
+reference; an optional CUDA Direct implementation provides correctness checks. Shared
+Tile, SAT64, compaction, replay, and performance measurement are not implemented yet.
+
+## Hypothesis
+
+At 256 × 256 bins and 20 Hz per input stream, the optimized pipeline will support at
+least **1.5×** the baseline stream count under a **10 ms** deadline, with identical detections.
+A passing load requires completed-frame p95 latency ≤ 10 ms and a deadline miss rate
+≤ 1%, including dropped and failed frames. These are experimental budgets.
+
+| Question | Experiment | Primary evidence |
+|---|---|---|
+| Does block shape improve direct reads? | H1: equal 256-thread blocks | GPU detection time |
+| When does local-sum reuse repay its cost? | H2: Direct / Shared / SAT64 | Total preparation and detection time |
+| When does a shorter output repay compaction? | H3: controlled flag density | Time until the host list is ready |
+| Does overlapping frames increase capacity? | H4: one / two streams | Capacity, latency, deadline misses |
+
+See the [calculation contract](docs/design.md), [hypotheses](docs/preregistration.md),
+and [measurement protocol](docs/measurement.md).
+
+## Reproduce the reference experiment
+
+Requirements: CMake ≥ 3.24, Ninja, a C++17 compiler, and Python ≥ 3.10. The CPU checks
+have no third-party Python or C++ dependency.
+
+```bash
+cmake --preset cpu-release
+cmake --build --preset cpu-release
+ctest --preset cpu-release
+python3 tools/smoke.py --out results/cpu-smoke-001
+```
+
+Use a new output directory for each run. The smoke checks every training sum and flag
+against an independent Python summed-area implementation and records input, binary,
+configuration, and output hashes. It produces no performance measurements.
+
+For a CUDA toolkit and a compatible GPU:
+
+```bash
+cmake --preset cuda-release
+cmake --build --preset cuda-release
+ctest --preset cuda-release
+```
+
+CUDA configuration fails if the toolkit is unavailable. The Direct test compares sums,
+flags, and ordered lists with the CPU reference. Its synchronous allocation and copy
+wrapper is a correctness harness; it is not the pinned, preallocated B0 timing pipeline.
+
+The [notebook](notebooks/radar_stream_benchmark.ipynb) runs the same reference experiment
+from an existing checkout and can enable CUDA checks in a GPU runtime.
+
+## Results
+
+No GPU timings, capacity estimates, or hypothesis verdicts have been measured.
+[Experiment records](docs/results.md) distinguish correctness evidence from performance
+results. Figures will be generated from measured files, accompanied by source hashes,
+sample counts, units, and GPU/session identifiers.
+
+The scope is synthetic power maps and a fixed CA-CFAR contract. Physical sensor capture,
+FFT, tracking, and vehicle control are outside the measured boundary.

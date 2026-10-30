@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "renderer": "Matplotlib Agg",
+  "font": "DejaVu Sans",
+  "checks": [
+    "Text stays inside its container with padding",
+    "No text bounding boxes overlap"
+  ],
+  "generator_sha256": "a8350621161ac52fc2e92455acf7781423d4ae1bc4f33e1e8338ae7e460e90f7",
+  "diagrams": [
+    {
+      "name": "pipeline",
+      "width_px": 1800,
+      "height_px": 680,
+      "text_count": 27,
+      "text_overflow_count": 0,
+      "text_overlap_count": 0,
+      "minimum_clearance_px": 15.9,
+      "export_sha256": {
+        "png": "1e83499014522b8c9fafd29ce831ad7b72dd32ff3f1e36f5fd2fb0a064890082",
+        "svg": "5a7eb6d1a46bb689508ac11fcee2cd623662184d96b2c9e61a423624ba47d312"
+      }
+    },
+    {
+      "name": "cfar_window",
+      "width_px": 1800,
+      "height_px": 730,
+      "text_count": 11,
+      "text_overflow_count": 0,
+      "text_overlap_count": 0,
+      "minimum_clearance_px": 3.0,
+      "export_sha256": {
+        "png": "bfe3cd449f36ea0125e20f40424916e97b06862e2ec20b65bb340ff1b58b4f1e",
+        "svg": "860a6e5d6ff96e85ba11560219809f927f3e6e4eb42ba7c53cdee9465cfe67e9"
+      }
+    },
+    {
+      "name": "hypothesis_chain",
+      "width_px": 1800,
+      "height_px": 625,
+      "text_count": 19,
+      "text_overflow_count": 0,
+      "text_overlap_count": 0,
+      "minimum_clearance_px": 15.88,
+      "export_sha256": {
+        "png": "a24d96bb8df122a66f7410e351cda2f9c7dbfbcfc176848d18ebe2dbe1930fb8",
+        "svg": "55ee339823127a3073c50f09a798a71c8a94837fdc1d768e03a8bfbb8bfd75a0"
+      }
+    },
+    {
+      "name": "measurement_boundary",
+      "width_px": 1800,
+      "height_px": 700,
+      "text_count": 22,
+      "text_overflow_count": 0,
+      "text_overlap_count": 0,
+      "minimum_clearance_px": 15.12,
+      "export_sha256": {
+        "png": "504ebccff8154b6bda0446a8c5b5f692914b7be1febf5ea74c331c5d5241b7ad",
+        "svg": "0a1a53640be701f961ce63cb0d327025043cc98904f50cbbdf48de460669d9f8"
+      }
+    }
+  ]
+}

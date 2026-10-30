@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "profile": "confirm",
+  "frozen": false,
+  "seed": 20261101,
+  "input": {
+    "height": 256,
+    "width": 256,
+    "dtype": "uint16",
+    "scale": 128,
+    "mean_power": 1.0
+  },
+  "cfar": {
+    "guard_radius": 2,
+    "training_width": 4,
+    "pfa": 0.0001,
+    "coefficient_bits": 32,
+    "comparison": "strict_gt",
+    "border": "valid_only",
+    "coefficient": 283684733
+  },
+  "workload": {
+    "frame_rate_hz": 20,
+    "deadline_ms": 10,
+    "arrival": "staggered",
+    "queue_frames": 8,
+    "drop": "oldest_waiting",
+    "batch_frames": 1,
+    "batch_wait_ms": 1
+  },
+  "measurement": {
+    "warmup_calls": 3,
+    "paired_rounds": 30,
+    "capacity_warmup_s": 3,
+    "capacity_duration_s": 60,
+    "boundary_repeats": 3,
+    "sessions": 3
+  },
+  "baseline": {
+    "algorithm": "direct",
+    "block_x": 16,
+    "block_y": 16,
+    "output": "flags_cpu",
+    "streams": 1,
+    "host_memory": "pinned"
+  }
+}

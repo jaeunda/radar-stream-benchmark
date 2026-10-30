@@ -1,0 +1,220 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile",
+    "frozen",
+    "seed",
+    "input",
+    "cfar",
+    "workload",
+    "measurement",
+    "baseline"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "profile": {
+      "type": "string",
+      "enum": [
+        "smoke",
+        "pilot",
+        "confirm"
+      ]
+    },
+    "frozen": {
+      "type": "boolean"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "height",
+        "width",
+        "dtype",
+        "scale",
+        "mean_power"
+      ],
+      "properties": {
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "dtype": {
+          "type": "string",
+          "const": "uint16"
+        },
+        "scale": {
+          "type": "integer",
+          "const": 128
+        },
+        "mean_power": {
+          "type": "number",
+          "const": 1.0
+        }
+      }
+    },
+    "cfar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "guard_radius",
+        "training_width",
+        "pfa",
+        "coefficient_bits",
+        "comparison",
+        "border",
+        "coefficient"
+      ],
+      "properties": {
+        "guard_radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "training_width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "pfa": {
+          "type": "number",
+          "enum": [
+            0.001,
+            0.0001
+          ]
+        },
+        "coefficient_bits": {
+          "type": "integer",
+          "const": 32
+        },
+        "comparison": {
+          "type": "string",
+          "const": "strict_gt"
+        },
+        "border": {
+          "type": "string",
+          "const": "valid_only"
+        },
+        "coefficient": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "workload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame_rate_hz",
+        "deadline_ms",
+        "arrival",
+        "queue_frames",
+        "drop",
+        "batch_frames",
+        "batch_wait_ms"
+      ],
+      "properties": {
+        "frame_rate_hz": {
+          "type": "integer"
+        },
+        "deadline_ms": {
+          "type": "integer"
+        },
+        "arrival": {
+          "type": "string"
+        },
+        "queue_frames": {
+          "type": "integer"
+        },
+        "drop": {
+          "type": "string"
+        },
+        "batch_frames": {
+          "type": "integer"
+        },
+        "batch_wait_ms": {
+          "type": "integer"
+        }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "warmup_calls",
+        "paired_rounds",
+        "capacity_warmup_s",
+        "capacity_duration_s",
+        "boundary_repeats",
+        "sessions"
+      ],
+      "properties": {
+        "warmup_calls": {
+          "type": "integer"
+        },
+        "paired_rounds": {
+          "type": "integer"
+        },
+        "capacity_warmup_s": {
+          "type": "integer"
+        },
+        "capacity_duration_s": {
+          "type": "integer"
+        },
+        "boundary_repeats": {
+          "type": "integer"
+        },
+        "sessions": {
+          "type": "integer"
+        }
+      }
+    },
+    "baseline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "block_x",
+        "block_y",
+        "output",
+        "streams",
+        "host_memory"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string"
+        },
+        "block_x": {
+          "type": "integer"
+        },
+        "block_y": {
+          "type": "integer"
+        },
+        "output": {
+          "type": "string"
+        },
+        "streams": {
+          "type": "integer"
+        },
+        "host_memory": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Radar experiment configuration"
+}
