@@ -1,0 +1,26 @@
+{
+  "scope": "Local CPU validation only; CUDA device execution not run",
+  "notebook": "notebooks/radar_stream_validation_v2.ipynb",
+  "notebook_sha256": "130c294fa06a557376be6571398d0604d08d42a5d3814a0dceafbf57786268ce",
+  "evidence_archive": "results/validation-v2-cpu-20261030/radar-stream-validation-v2-evidence.zip",
+  "evidence_archive_sha256": "fdcf70843e055bd4fc569cada357fa0db31b6c686220baf139c6238872b2842e",
+  "ctest_log_sha256": "c822e2427b895ec6161289fb9c65c9f756ba26694f622053bcec7b18474875c9",
+  "source_tree_sha256": "14da26e7449d1e45c4adc0886cf7488b37eba49a6cf904cd409db7801331f795",
+  "patch_sha256": {
+    "tests/test_reference.cpp": "485bdb83d24c0fccc7471cbdb0af023de11bf97d31e993f35f752ee243187801",
+    "tests/test_cuda.cpp": "c71cc616fe2e8f1c267d01ed85940a8deb3e88019186d8ddb3bd47f83178d21e",
+    "tests/detection_cases.hpp": "ec8af860de3607a0ae63ed7fe068afc0276342779eb214b28c27fbfc3e3f3735"
+  },
+  "checks": {
+    "ctest_suites_passed": 2,
+    "constructed_cases_passed": 9,
+    "constructed_positive_cases": 6,
+    "independent_scene_mismatches": 0,
+    "zip_crc_ok": true,
+    "payload_hashes_match": true,
+    "exported_source_matches_inventory": true,
+    "exported_patch_matches_current_files": true
+  },
+  "cuda_direct_validation": "not_run",
+  "performance_valid": false
+}

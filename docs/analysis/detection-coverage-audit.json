@@ -1,0 +1,102 @@
+{
+  "scope": "Host test doubles only; no CUDA execution or timing",
+  "compiler": "c++ (Ubuntu 9.5.0-6ubuntu2) 9.5.0",
+  "archive_sha256": "948982f05a2f04ca813b69388786db43600cf7ad6b071da454ede7459c076474",
+  "script_sha256": "84b0f2aaebb3101bf15c5365761fe742004c971635374321ab481337956a5fce",
+  "runs": [
+    {
+      "revision": "v1",
+      "double": "reference_double",
+      "exit_code": 0,
+      "legacy_case_count": 36,
+      "legacy_positive_case_count": 0,
+      "stdout": "legacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nCUDA Direct contracts passed\n",
+      "stderr": "",
+      "source_sha256": {
+        "include/rsb/detection_rule.hpp": "82020dad5341954566bc814dd2d421a61883ed8d1f7e718d1e34f0cd8ff66f82",
+        "include/rsb/types.hpp": "6ae32fe80341295fbe923d7020032ebacd4a0fe01417861df1c2fbd23bcaa812",
+        "src/reference.cpp": "8d56b593ced453b496aae11a235a80d33fe8443732270940ac7fe44701e7c24c",
+        "tests/test_cuda.cpp": "4cfe51ce8e12ff525253e338f5620846f5e71218c970397c904a96cb86fc89c8"
+      }
+    },
+    {
+      "revision": "v1",
+      "double": "always_zero_flags",
+      "exit_code": 0,
+      "legacy_case_count": 36,
+      "legacy_positive_case_count": 0,
+      "stdout": "legacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nCUDA Direct contracts passed\n",
+      "stderr": "",
+      "source_sha256": {
+        "include/rsb/detection_rule.hpp": "82020dad5341954566bc814dd2d421a61883ed8d1f7e718d1e34f0cd8ff66f82",
+        "include/rsb/types.hpp": "6ae32fe80341295fbe923d7020032ebacd4a0fe01417861df1c2fbd23bcaa812",
+        "src/reference.cpp": "8d56b593ced453b496aae11a235a80d33fe8443732270940ac7fe44701e7c24c",
+        "tests/test_cuda.cpp": "4cfe51ce8e12ff525253e338f5620846f5e71218c970397c904a96cb86fc89c8"
+      }
+    },
+    {
+      "revision": "v2",
+      "double": "reference_double",
+      "exit_code": 0,
+      "legacy_case_count": 36,
+      "legacy_positive_case_count": 0,
+      "stdout": "case=threshold_15 expected=0 actual=0\ncase=threshold_15 expected=0 actual=0\ncase=threshold_16 expected=0 actual=0\ncase=threshold_16 expected=0 actual=0\ncase=threshold_17 expected=1 actual=1\ncase=threshold_17 expected=1 actual=1\ncase=operating_sparse expected=3 actual=3\ncase=operating_sparse expected=3 actual=3\ncase=operating_threshold_1217 expected=0 actual=0\ncase=operating_threshold_1217 expected=0 actual=0\ncase=operating_threshold_1218 expected=1 actual=1\ncase=operating_threshold_1218 expected=1 actual=1\ncase=fractional_threshold expected=1 actual=1\ncase=fractional_threshold expected=1 actual=1\ncase=all_valid expected=1443 actual=1443\ncase=all_valid expected=1443 actual=1443\ncase=largest_radius expected=1 actual=1\ncase=largest_radius expected=1 actual=1\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nlegacy_expected=0\nCUDA Direct contracts passed\n",
+      "stderr": "",
+      "source_sha256": {
+        "include/rsb/detection_rule.hpp": "82020dad5341954566bc814dd2d421a61883ed8d1f7e718d1e34f0cd8ff66f82",
+        "include/rsb/types.hpp": "6ae32fe80341295fbe923d7020032ebacd4a0fe01417861df1c2fbd23bcaa812",
+        "src/reference.cpp": "8d56b593ced453b496aae11a235a80d33fe8443732270940ac7fe44701e7c24c",
+        "tests/detection_cases.hpp": "ec8af860de3607a0ae63ed7fe068afc0276342779eb214b28c27fbfc3e3f3735",
+        "tests/test_cuda.cpp": "c71cc616fe2e8f1c267d01ed85940a8deb3e88019186d8ddb3bd47f83178d21e"
+      }
+    },
+    {
+      "revision": "v2",
+      "double": "always_zero_flags",
+      "exit_code": 1,
+      "legacy_case_count": 0,
+      "legacy_positive_case_count": 0,
+      "stdout": "case=threshold_15 expected=0 actual=0\ncase=threshold_15 expected=0 actual=0\ncase=threshold_16 expected=0 actual=0\ncase=threshold_16 expected=0 actual=0\ncase=threshold_17 expected=1 actual=1\n",
+      "stderr": "threshold_17: flags or ordered candidates disagree with constructed expectation\n",
+      "source_sha256": {
+        "include/rsb/detection_rule.hpp": "82020dad5341954566bc814dd2d421a61883ed8d1f7e718d1e34f0cd8ff66f82",
+        "include/rsb/types.hpp": "6ae32fe80341295fbe923d7020032ebacd4a0fe01417861df1c2fbd23bcaa812",
+        "src/reference.cpp": "8d56b593ced453b496aae11a235a80d33fe8443732270940ac7fe44701e7c24c",
+        "tests/detection_cases.hpp": "ec8af860de3607a0ae63ed7fe068afc0276342779eb214b28c27fbfc3e3f3735",
+        "tests/test_cuda.cpp": "c71cc616fe2e8f1c267d01ed85940a8deb3e88019186d8ddb3bd47f83178d21e"
+      }
+    },
+    {
+      "revision": "v2",
+      "double": "inclusive_threshold",
+      "exit_code": 1,
+      "legacy_case_count": 0,
+      "legacy_positive_case_count": 0,
+      "stdout": "case=threshold_15 expected=0 actual=0\ncase=threshold_15 expected=0 actual=0\ncase=threshold_16 expected=0 actual=0\n",
+      "stderr": "threshold_16: flags or ordered candidates disagree with constructed expectation\n",
+      "source_sha256": {
+        "include/rsb/detection_rule.hpp": "82020dad5341954566bc814dd2d421a61883ed8d1f7e718d1e34f0cd8ff66f82",
+        "include/rsb/types.hpp": "6ae32fe80341295fbe923d7020032ebacd4a0fe01417861df1c2fbd23bcaa812",
+        "src/reference.cpp": "8d56b593ced453b496aae11a235a80d33fe8443732270940ac7fe44701e7c24c",
+        "tests/detection_cases.hpp": "ec8af860de3607a0ae63ed7fe068afc0276342779eb214b28c27fbfc3e3f3735",
+        "tests/test_cuda.cpp": "c71cc616fe2e8f1c267d01ed85940a8deb3e88019186d8ddb3bd47f83178d21e"
+      }
+    },
+    {
+      "revision": "v2",
+      "double": "reversed_indices",
+      "exit_code": 1,
+      "legacy_case_count": 0,
+      "legacy_positive_case_count": 0,
+      "stdout": "case=threshold_15 expected=0 actual=0\ncase=threshold_15 expected=0 actual=0\ncase=threshold_16 expected=0 actual=0\ncase=threshold_16 expected=0 actual=0\ncase=threshold_17 expected=1 actual=1\ncase=threshold_17 expected=1 actual=1\ncase=operating_sparse expected=3 actual=3\n",
+      "stderr": "operating_sparse: flags or ordered candidates disagree with constructed expectation\n",
+      "source_sha256": {
+        "include/rsb/detection_rule.hpp": "82020dad5341954566bc814dd2d421a61883ed8d1f7e718d1e34f0cd8ff66f82",
+        "include/rsb/types.hpp": "6ae32fe80341295fbe923d7020032ebacd4a0fe01417861df1c2fbd23bcaa812",
+        "src/reference.cpp": "8d56b593ced453b496aae11a235a80d33fe8443732270940ac7fe44701e7c24c",
+        "tests/detection_cases.hpp": "ec8af860de3607a0ae63ed7fe068afc0276342779eb214b28c27fbfc3e3f3735",
+        "tests/test_cuda.cpp": "c71cc616fe2e8f1c267d01ed85940a8deb3e88019186d8ddb3bd47f83178d21e"
+      }
+    }
+  ]
+}

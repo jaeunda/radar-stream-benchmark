@@ -8,9 +8,10 @@ The input is a prepared linear power map; the output is a candidate list availab
 
 [![Detection pipeline: three local-sum algorithms produce identical flags; two return paths produce the same ordered host list.](docs/assets/diagrams/pipeline.png)](docs/assets/diagrams/pipeline.svg)
 
-The diagram describes the planned comparison. The current executable provides the CPU
-reference; an optional CUDA Direct implementation provides correctness checks. Shared
-Tile, SAT64, compaction, replay, and performance measurement are not implemented yet.
+V2 adds Direct/Shared Tile/SAT64, stable candidate compaction, preallocated pinned
+stream slots, replay and experiment runners. CPU checks pass and all CUDA targets compile/link with CUDA 13.0.88; the new
+paths still require device validation. Full v2 completion also requires
+the remaining experiments and three same-model GPU sessions. See [v2 status](docs/validation-v2.md).
 
 ## Hypothesis
 
@@ -70,8 +71,8 @@ is unnecessary; internet is only needed to install missing build tools.
 `CUDA_MODE="auto"` uses CPU validation without a GPU and adds CUDA Direct checks
 when a GPU and toolkit are available. Request a GPU through **Runtime → Change
 runtime type**. `CUDA_MODE="cuda"` requires CUDA; compilation or correctness failures
-stop the run. `CUDA_MODE="cpu"` explicitly selects CPU checks. GPU performance suites
-are still unimplemented.
+stop the run. `CUDA_MODE="cpu"` explicitly selects CPU checks. This historical v1 notebook runs correctness only. Use the [v2 notebook](notebooks/radar_stream_validation_v2.ipynb)
+for the current implementation and optional functional/pilot experiments.
 
 Each execution creates an isolated workspace and offers a ZIP download containing
 source, exact input/configuration, outputs, environment, build/test logs, and hashes.
@@ -83,6 +84,11 @@ layout, local execution, and limitations.
 ## Results
 
 No GPU timings, capacity estimates, or hypothesis verdicts have been measured.
+[Analysis of the saved 2026-10-30 Colab run](docs/analysis/colab-20261030.md) confirms
+zero CPU scene mismatches and identifies missing positive coverage in the original
+CUDA tests. [V2 implementation and experiments](docs/validation-v2.md) repairs that gap and
+provides a [separate standalone notebook](notebooks/radar_stream_validation_v2.ipynb).
+V2 CPU checks pass locally; a new GPU run is still required.
 [Experiment records](docs/results.md) distinguish correctness evidence from performance
 results. Figures will be generated from measured files, accompanied by source hashes,
 sample counts, units, and GPU/session identifiers.

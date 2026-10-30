@@ -18,5 +18,6 @@ struct Detection {
     std::vector<std::uint32_t> indices;
 };
 Detection reference(const std::vector<std::uint16_t>& power, const Config& config);
+Detection reference_boxes(const std::vector<std::uint16_t>& power, const Config& config);
 Detection cuda_direct(const std::vector<std::uint16_t>& power, const Config& config);
 }

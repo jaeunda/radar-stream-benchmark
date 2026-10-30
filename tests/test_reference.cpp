@@ -1,7 +1,9 @@
 #include "rsb/types.hpp"
 #include "rsb/detection_rule.hpp"
+#include "detection_cases.hpp"
 #include <iostream>
 #include <limits>
+#include <random>
 #include <stdexcept>
 void require(bool ok) { if (!ok) throw std::runtime_error("Reference check failed"); }
 template<class F> void rejects(F f) {
@@ -11,6 +13,16 @@ template<class F> void rejects(F f) {
 }
 int main() {
     try {
+        for (const auto& test : rsb_test::detection_cases())
+            rsb_test::check_expected(test, rsb::reference(test.power, test.config));
+        std::mt19937 rng(42);
+        for(auto dims:{std::pair<int,int>{65,97},{257,259}}) for(int g:{0,1,2}) for(int t:{1,4,8,16}) {
+            rsb::Config cfg{dims.first,dims.second,g,t,283684733};
+            std::vector<uint16_t> input(cfg.height*cfg.width);
+            for(auto& x:input) x=rng()%65536;
+            auto direct=rsb::reference(input,cfg),boxes=rsb::reference_boxes(input,cfg);
+            require(direct.sums==boxes.sums&&direct.flags==boxes.flags&&direct.indices==boxes.indices);
+        }
         const auto unit = std::uint64_t(1) << 32;
         require(!rsb::detect_quantized(16, 16, unit));
         require(rsb::detect_quantized(17, 16, unit));

@@ -3,6 +3,13 @@
 No GPU performance results are available. Hypotheses H1–H4 and H-main are untested.
 CPU smoke output verifies the calculation contract; it does not measure CUDA speed.
 
+The [2026-10-30 Colab analysis](analysis/colab-20261030.md) independently reproduces
+6,305 output cells with zero mismatches and zero candidates (4,505 valid CUTs).
+The saved T4 CUDA suite passed, but a subsequent audit found that all 36 cases
+expected empty lists. [Validation v2](validation-v2.md) adds positive and threshold
+cases and rejects deliberately faulty flag/list outputs. Its CPU workflow is tested;
+its CUDA run remains pending. Neither revision supplies a performance verdict.
+
 Each result record should follow one question through evidence and interpretation:
 
 1. State the question and prediction, then the exact comparison and measured boundary.
@@ -37,3 +44,10 @@ Run `python3 tools/make_diagrams.py` from the repository root to regenerate PNG 
 SVG exports. The generator checks rendered text against its container and checks
 text overlap before saving. The adjacent `layout_audit.json` records dimensions,
 text counts, clearances, and export hashes. SVG text uses embedded glyph paths.
+
+The [v2 functional run](analysis/v2-functional-20261030.md) now contains 2,800 CPU
+frames for E1/E2, retained inputs, frame-bootstrap intervals, quantization
+comparisons, Pd and clipping. All Pfa conditions pass the ±15% engineering band;
+two conditions exclude theory from their bootstrap intervals. CUDA 13.0.88 builds
+all device targets, but GPU correctness and all performance hypotheses remain
+pending actual device execution.

@@ -1,9 +1,18 @@
 #include "rsb/types.hpp"
+#include "detection_cases.hpp"
 #include <iostream>
 #include <random>
 #include <stdexcept>
 int main() {
     try {
+        for (const auto& test : rsb_test::detection_cases()) {
+            const auto cpu = rsb::reference(test.power, test.config);
+            const auto gpu = rsb::cuda_direct(test.power, test.config);
+            rsb_test::check_expected(test, cpu);
+            rsb_test::check_expected(test, gpu);
+            if (cpu.sums != gpu.sums)
+                throw std::runtime_error(test.name + ": CPU/CUDA sum mismatch");
+        }
         std::mt19937 random(42);
         for (const auto dims : {std::pair<int,int>{7,7}, {65,97}, {257,259}}) {
             for (int t : {1,4,8,16}) {

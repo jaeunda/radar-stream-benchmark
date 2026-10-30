@@ -1,0 +1,33 @@
+{
+  "status": "incomplete_device_evidence_required",
+  "v2_complete": false,
+  "cpu_ctest": "6/6 passed; optional reporting test also run separately with matplotlib",
+  "notebook": "CPU restore/build/test/export passed; ZIP and source payload hashes verified",
+  "cuda_build": {
+    "status": "compiled_and_linked",
+    "toolkit": "13.0.88",
+    "architecture": 75,
+    "binaries": {
+      "test_cuda": "ac29cae5cb0f7c9f98a1fd9446ffbd81d89e01ece95f3c2324601d07031c3c83",
+      "test_pipeline": "fbc74a5e47ccacd2d725cf72915db584e9a10227901cc695a3c33dcca1ff05d3",
+      "radar_experiment": "3df06c4a6e6654121653d71ae1fd02d2555da2935c7c084f9e34566b32196336",
+      "radar_return": "13e7cf6e7a262c3c840e75ae4fe0c5ae47aaf0a217b6dc8de10895401e1ad7b8"
+    }
+  },
+  "cuda_device": "probe failed: CUDA driver version is insufficient for CUDA runtime version",
+  "functional": {
+    "frames": 2800,
+    "input_files_verified": 5600,
+    "path": "results/v2-functional-20261030",
+    "performance_valid": false
+  },
+  "functional_report": "results/v2-report-20261030-r2/presentation.html",
+  "notebook_sha256": "d0aaec03bd64af22e7d3d5242ec2c6f32c72b9e81c86fd896122bbb33630e0e7",
+  "bundle_sha256": "2e47892a72c6b9cbfafcdc9569475a43454e016385b0bd31f371b50e411604b7",
+  "remaining": [
+    "GPU E0 and functional equality",
+    "GPU pilot E3-E7",
+    "three same-model confirmation sessions",
+    "measured bottleneck and final presentation review"
+  ]
+}

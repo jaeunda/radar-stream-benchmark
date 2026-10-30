@@ -1,0 +1,19 @@
+{
+  "v1_analysis": "complete; original archive and 6305 cells rechecked with zero mismatches",
+  "v2_setup": "ready_for_user_gpu_run",
+  "cpu_tests": "6/6 passed",
+  "standalone_notebook": "CPU restore/build/tests/export and ZIP checksums passed",
+  "cuda_compile": "previously compiled and linked with 13.0.88, SM75; CUDA source unchanged in this handoff",
+  "gpu_execution": "performed by user in target runtime; first notebook gate",
+  "notebook_sha256": "0e7abaa273911a8e8e5bb832b29d06c564b33d8aec94486d7fdd8588a9133015",
+  "bundle_sha256": "82dd9d139ee7a82fc920b9104ff61b368cd4561a58425b91c1c24b1e382d5436",
+  "first_run_settings": {
+    "CUDA_MODE": "cuda",
+    "RUN_FUNCTIONAL": true,
+    "RUN_PILOT": true,
+    "CONFIRM_PLAN": null,
+    "RUN_REPORT": true,
+    "SESSION_ID": "v2-pilot-01"
+  },
+  "bring_back": "radar-stream-validation-v2-evidence.zip from full pilot run"
+}

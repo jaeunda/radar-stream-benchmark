@@ -15,3 +15,28 @@ jobs:
         run: python3 tools/smoke.py --out results/ci-smoke
       - name: Standalone notebook from an isolated workspace
         run: python3 tools/run_notebook.py --cuda-mode cpu
+      - name: V2 standalone overlay, build, validation and export
+        run: python3 tools/run_notebook.py --notebook notebooks/radar_stream_validation_v2.ipynb --cuda-mode cpu
+      - name: Reporting regression with plotting dependencies
+        run: |
+          python3 -m venv /tmp/rsb-report
+          /tmp/rsb-report/bin/pip install 'matplotlib>=3.8,<4'
+          MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-report/bin/python tests/test_reporting.py
+  cuda-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned CUDA compiler without a device
+        run: |
+          python3 -m venv /tmp/rsb-cuda
+          /tmp/rsb-cuda/bin/pip install nvidia-cuda-nvcc==13.0.88 nvidia-cuda-runtime==13.0.88 nvidia-cuda-crt==13.0.88 nvidia-nvvm==13.0.88
+          RSB_CUDA_TOOLKIT=$(/tmp/rsb-cuda/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"] + "/nvidia/cu13")')
+          ln -s lib "$RSB_CUDA_TOOLKIT/lib64"
+          ln -s libcudart.so.13 "$RSB_CUDA_TOOLKIT/lib/libcudart.so"
+          echo "RSB_CUDA_TOOLKIT=$RSB_CUDA_TOOLKIT" >> "$GITHUB_ENV"
+      - name: Compile and link CUDA paths for Turing
+        run: |
+          cmake -S . -B build/cuda-compile -G Ninja -DCMAKE_BUILD_TYPE=Release -DRSB_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_CUDA_COMPILER="$RSB_CUDA_TOOLKIT/bin/nvcc" -DCUDAToolkit_ROOT="$RSB_CUDA_TOOLKIT"
+          cmake --build build/cuda-compile --parallel 2
+      - name: Host tests only; device validation requires a GPU session
+        run: ctest --test-dir build/cuda-compile -LE gpu --output-on-failure
