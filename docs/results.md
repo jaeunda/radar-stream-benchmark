@@ -1,18 +1,26 @@
 # Experiment records
 
-V4 setup: [run guide and closure rules](validation-v4.md); no v4 measurements exist yet.
+## Current evidence
 
-Latest: [V3 T4 result analysis and initial-design comparison](analysis/v3-t4-20261030.md), including all six inspected figure sets. The recorded CUDA suites pass; functional CUDA replay and performance experiments remain unmeasured in this run. Historical status statements below describe their respective runs.
+The latest result is the [v4 Tesla T4 analysis](analysis/v4-t4-20261030.md):
+304 baseline streams versus 676 optimized streams (2.224×), with zero mismatches
+across 3,700 correctness rows. H1–H4 meet their session-level pilot criteria;
+the three-session confirmation remains open. See the [v4 evidence index](../results/validation-v4-t4-20261030/README.md)
+and [execution guide](validation-v4.md).
 
-No GPU performance results are available. Hypotheses H1–H4 and H-main are untested.
-CPU smoke output verifies the calculation contract; it does not measure CUDA speed.
+## Earlier records
 
-The [2026-10-30 Colab analysis](analysis/colab-20261030.md) independently reproduces
-6,305 output cells with zero mismatches and zero candidates (4,505 valid CUTs).
-The saved T4 CUDA suite passed, but a subsequent audit found that all 36 cases
-expected empty lists. [Validation v2](validation-v2.md) adds positive and threshold
-cases and rejects deliberately faulty flag/list outputs. Its CPU workflow is tested;
-its CUDA run remains pending. Neither revision supplies a performance verdict.
+| Record | What it established |
+|---|---|
+| [V3 T4 analysis](analysis/v3-t4-20261030.md) | CUDA test passes and six visualization sets; no performance measurements in that run |
+| [V2 functional analysis](analysis/v2-functional-20261030.md) | 2,800 CPU functional frames, Pfa/Pd and quantization comparisons |
+| [V2 implementation](validation-v2.md) | Positive and threshold coverage added after the original empty-output tests |
+| [Initial Colab analysis](analysis/colab-20261030.md) | 6,305 CPU output cells reproduced with zero mismatches; original CUDA coverage gap identified |
+
+Earlier reports retain the status at the time of their own runs. Their pending
+measurements do not describe the current v4 evidence.
+
+## How to document a result
 
 Each result record should follow one question through evidence and interpretation:
 
@@ -48,15 +56,3 @@ Run `python3 tools/make_diagrams.py` from the repository root to regenerate PNG 
 SVG exports. The generator checks rendered text against its container and checks
 text overlap before saving. The adjacent `layout_audit.json` records dimensions,
 text counts, clearances, and export hashes. SVG text uses embedded glyph paths.
-
-The [v2 functional run](analysis/v2-functional-20261030.md) now contains 2,800 CPU
-frames for E1/E2, retained inputs, frame-bootstrap intervals, quantization
-comparisons, Pd and clipping. All Pfa conditions pass the ±15% engineering band;
-two conditions exclude theory from their bootstrap intervals. CUDA 13.0.88 builds
-all device targets, but GPU correctness and all performance hypotheses remain
-pending actual device execution.
-
-
-## Measured CUDA pilot, 2026-10-30
-
-[Full analysis](analysis/v4-t4-20261030.md): Tesla T4, one pilot runtime, B0 304 versus B4 676 streams (2.224×). Intermediate capacities fall to 301, 295 and 255 before overlap raises capacity. Session-level H1–H4 criteria are met; the main three-session confirmation remains pending.

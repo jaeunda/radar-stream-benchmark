@@ -1,8 +1,18 @@
-# Reproducing the reference experiment
+# Reproduction guide
+
+For the current GPU experiment, use the [v4 execution guide](validation-v4.md) and
+[v4 notebook](../notebooks/radar_stream_validation_v4.ipynb). Local builds use
+`cpu-release` for reference checks, `fixture-release` for orchestration checks, and
+`cuda-release` for a CUDA toolkit with a compatible GPU.
+
+The remainder of this page documents the historical v1 standalone reference workflow.
+Its pinned snapshot is intentionally preserved; it does not reproduce the v4 timings.
+
+## V1 reference experiment
 
 The standalone notebook includes an immutable source snapshot and runs the CPU
 reference experiment. A GPU runtime also checks CUDA Direct against the CPU oracle.
-This reproduces correctness evidence; performance hypotheses remain unmeasured.
+This workflow reproduces correctness evidence only. Performance evidence is documented separately in the [v4 report](analysis/v4-t4-20261030.md).
 
 ## Single-file Colab execution
 

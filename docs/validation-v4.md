@@ -1,7 +1,6 @@
 # V4: closing the experiment from one notebook
 
-V4 is the complete execution setup for the initial design. It holds no results. Every
-performance number comes from a person running it on a GPU.
+V4 provides the execution workflow for the initial design. The [saved Tesla T4 pilot](analysis/v4-t4-20261030.md) now supplies GPU performance evidence; the three-session confirmation remains open. This page explains how to run the workflow.
 
 ## Run it
 
@@ -99,4 +98,4 @@ python3 tools/rehearse.py
 `rehearse.py` executes the notebook's cells through a full campaign on a CPU fixture. The
 fixture's service times are constants, its closure can only report `rehearsal`, and its
 state refuses to mix with a CUDA campaign. It proves the flow, not the GPU code. The
-CUDA backend compiles in CI but has not run on a device in this repository.
+CUDA backend compiles in CI; actual device correctness and timings are recorded in the [T4 pilot report](analysis/v4-t4-20261030.md). Local fixture results are never GPU performance evidence.

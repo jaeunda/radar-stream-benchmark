@@ -45,7 +45,7 @@ For CUDA builds and evidence collection, see the [reproduction guide](docs/repro
 | V1 | Initial reference checks and test-coverage findings | [Colab analysis](docs/analysis/colab-20261030.md) |
 
 [Calculation contract](docs/design.md) · [Hypotheses](docs/preregistration.md) ·
-[Measurement protocol](docs/measurement.md)
+[Measurement protocol](docs/measurement.md) · [Repository map](docs/repository.md)
 
 The measured boundary uses synthetic prepared power maps; sensor capture, FFT,
 tracking and vehicle control are outside its scope.

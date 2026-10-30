@@ -1,4 +1,5 @@
-# Optional figure and statistical analysis dependencies; unused by CPU smoke checks.
+# Optional local v4 analysis, figures and deck dependencies; unused by CPU smoke checks.
 numpy>=1.26,<3
-pandas>=2.2,<3
+pandas>=2.2,<4
 matplotlib>=3.8,<4
+python-pptx>=1,<2
