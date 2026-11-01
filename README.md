@@ -39,7 +39,7 @@ For CUDA builds and evidence collection, see the [reproduction guide](docs/repro
 
 | Version | Focus | Details |
 |---|---|---|
-| V4 | GPU performance, optimization tradeoffs and real-time capacity | [Results report](docs/analysis/v4-t4-20261030.md) |
+| V4 | GPU performance, optimization tradeoffs and real-time capacity | [Results report](docs/analysis/v4-t4-20261030.md) · [Korean summary (PDF)](docs/analysis/v4-t4-20261030-report-ko.pdf) |
 | V3 | T4 correctness and visualization validation | [Validation report](docs/analysis/v3-t4-20261030.md) |
 | V2 | Expanded CUDA paths and positive correctness coverage | [Implementation and validation](docs/validation-v2.md) |
 | V1 | Initial reference checks and test-coverage findings | [Colab analysis](docs/analysis/colab-20261030.md) |

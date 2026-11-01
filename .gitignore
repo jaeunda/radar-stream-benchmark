@@ -30,3 +30,4 @@ radar-stream-benchmark_design.md
 *.pptx
 *.odp
 *.pdf
+!/docs/analysis/v4-t4-20261030-report-ko.pdf

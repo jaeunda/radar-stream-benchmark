@@ -6,7 +6,8 @@ The latest result is the [v4 Tesla T4 analysis](analysis/v4-t4-20261030.md):
 304 baseline streams versus 676 optimized streams (2.224×), with zero mismatches
 across 3,700 correctness rows. H1–H4 meet their session-level pilot criteria;
 the three-session confirmation remains open. See the [v4 evidence index](../results/validation-v4-t4-20261030/README.md)
-and [execution guide](validation-v4.md).
+and [execution guide](validation-v4.md). A [Korean visual summary (PDF)](analysis/v4-t4-20261030-report-ko.pdf)
+presents the same pilot; the analysis governs where they differ.
 
 ## Earlier records
 

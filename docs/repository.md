@@ -16,7 +16,7 @@ the history of earlier experiments; they are not alternative current source tree
 | `docs/assets/results/` | README presentation of measured results | Rebuild the hero with `python3 tools/make_readme_hero.py` |
 | `results/validation-v*/` | Selected published evidence | Preserve original bytes; link interpretation from the adjacent README |
 | `data/`, `build/` | Local inputs and build output | Generated content is ignored |
-| `.private/` | Local Korean reports and presentation specifications | Ignored; never force-add to public history |
+| `.private/` | Local Korean reports and presentation specifications | Ignored; never force-add to public history. The published Korean v4 PDF in `docs/analysis/` is the one named exception in `.gitignore` |
 
 ## Source and evidence boundaries
 
