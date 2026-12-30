@@ -24,13 +24,23 @@ def source_files():
     return sorted(p for p in files if str(p.relative_to(ROOT)) not in EXCLUDE)
 
 
+def saved_archive(tar):
+    """Reuse the saved archive when its content is unchanged: compressed bytes vary between zlib builds."""
+    if not OUTPUT.exists(): return None
+    source=next(''.join(c['source']) for c in json.loads(OUTPUT.read_text())['cells'] if c['id']=='C03-payload')
+    names={}
+    exec(compile(source,'<saved-payload>','exec'),names)
+    data=base64.b64decode(''.join(names['SOURCE_ARCHIVE']),validate=True)
+    return data if gzip.decompress(data)==tar else None
+
+
 def payload():
     buffer=io.BytesIO()
     with tarfile.open(fileobj=buffer,mode='w') as t:
         for p in source_files():
             info=tarfile.TarInfo(str(p.relative_to(ROOT)));data=p.read_bytes();info.size=len(data);info.mode=0o644
             t.addfile(info,io.BytesIO(data))
-    data=gzip.compress(buffer.getvalue(),mtime=0)
+    data=saved_archive(buffer.getvalue()) or gzip.compress(buffer.getvalue(),mtime=0)
     tree=hashlib.sha256(json.dumps({str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in source_files()},sort_keys=True).encode()).hexdigest()
     return data,tree
 

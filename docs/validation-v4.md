@@ -7,7 +7,7 @@ V4 provides the execution workflow for the initial design. The [saved Tesla T4 p
 1. Upload `notebooks/radar_stream_validation_v4.ipynb` to Colab and select a GPU runtime.
 2. **Run all.** Allow Google Drive access. This runs tests, E0, smoke, the E1–E8 pilot and
    the rule-based selection, then prints a freeze candidate and its hash.
-3. Review `pilot-review.json`, or bring the pilot ZIP for analysis. Paste the hash into
+3. Review `pilot-review.json`. Paste the hash into
    `APPROVE_FREEZE`.
 4. **Disconnect and delete the runtime**, reconnect to a GPU, **Run all**. Repeat until
    `confirm-3` finishes. Each pass runs the next session and closes automatically at the end.

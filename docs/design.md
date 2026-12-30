@@ -35,7 +35,8 @@ identity. Continuous-noise Pfa validation and quantized Pfa validation are separ
 Global Direct reads each training window. Shared Tile cooperatively loads the halo
 before a block-wide barrier; threads outside the valid CUT region still participate.
 SAT64 includes row scan, transpose, second scan, and query. Its preparation is charged
-to each frame. Shared and SAT paths are implemented in `src/cuda/pipeline.cu`; the recorded v3 T4 correctness suites pass, while performance comparisons remain unmeasured.
+to each frame. Shared and SAT paths are implemented in `src/cuda/pipeline.cu`; correctness and performance on a Tesla T4 are recorded in the
+[v4 report](analysis/v4-t4-20261030.md).
 
 Full Flag returns all flags and constructs a host list. Compact uses stable scan and
 scatter, and includes count transfer, host count observation, and the variable-length
@@ -48,8 +49,7 @@ retain its predecessor when no candidate improves the measured result.
 
 ## Evidence gates
 
-The current CPU oracle and optional CUDA Direct test establish exact sums, boundaries,
-flags, and ordered indices. Before timing future paths, extend the checks to SAT
-coordinates, stable compaction, recursive scans, and asynchronous slot lifetimes.
+The CPU oracle and CUDA device suites check exact sums, boundaries, flags and ordered
+indices on every path, including SAT, stable compaction and asynchronous slots, before timing.
 GPU stream reuse must agree with serial results over at least 1,000 frames.
 Correctness failure invalidates that configuration's performance comparison.

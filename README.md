@@ -1,5 +1,8 @@
 # Radar Stream Benchmark
 
+[![CI](https://github.com/jaeunda/radar-stream-benchmark/actions/workflows/ci.yml/badge.svg)](https://github.com/jaeunda/radar-stream-benchmark/actions/workflows/ci.yml)
+[![Open the v4 notebook in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/jaeunda/radar-stream-benchmark/blob/main/notebooks/radar_stream_validation_v4.ipynb)
+
 **How many radar streams can a GPU process before detections miss their deadline?**
 
 A CUDA C++ benchmark for 2D CA-CFAR detection: prepared radar power maps go in,
@@ -16,7 +19,8 @@ latency limit** and **≤1% misses across all scheduled frames**, including drop
 
 Local timing improvements alone did not increase capacity; the final four-stream
 configuration did. All 3,700 correctness rows had zero sum, flag or ordered-list mismatches.
-These are pilot measurements; the three-session confirmation remains open.
+These are measurements from one pilot session; the planned three-session confirmation
+remains open.
 
 **[Read the v4 report →](docs/analysis/v4-t4-20261030.md)** ·
 [Original figures and evidence](results/validation-v4-t4-20261030/README.md)
@@ -41,11 +45,29 @@ For CUDA builds and evidence collection, see the [reproduction guide](docs/repro
 |---|---|---|
 | V4 | GPU performance, optimization tradeoffs and real-time capacity | [Results report](docs/analysis/v4-t4-20261030.md) · [Korean summary (PDF)](docs/analysis/v4-t4-20261030-report-ko.pdf) |
 | V3 | T4 correctness and visualization validation | [Validation report](docs/analysis/v3-t4-20261030.md) |
-| V2 | Expanded CUDA paths and positive correctness coverage | [Implementation and validation](docs/validation-v2.md) |
+| V2 | Expanded CUDA paths and positive correctness coverage | [Implementation and validation](docs/history/validation-v2.md) |
 | V1 | Initial reference checks and test-coverage findings | [Colab analysis](docs/analysis/colab-20261030.md) |
 
 [Calculation contract](docs/design.md) · [Hypotheses](docs/preregistration.md) ·
-[Measurement protocol](docs/measurement.md) · [Repository map](docs/repository.md)
+[Measurement protocol](docs/measurement.md)
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/`, `include/rsb/` | CPU reference, CUDA kernels, pipeline and scheduled replay |
+| `tests/`, `configs/` | Correctness and contract checks, experiment profiles |
+| `tools/`, `python/` | Campaign orchestration, statistics, audits and figures |
+| `notebooks/` | Standalone v1–v4 notebooks; v4 is current |
+| `docs/` | Design, protocol, reports and [earlier versions](docs/history/README.md) |
+| `results/` | [Published evidence](results/README.md) for each run |
+
+See the [repository map](docs/repository.md) for maintenance rules.
+
+## Scope and license
 
 The measured boundary uses synthetic prepared power maps; sensor capture, FFT,
 tracking and vehicle control are outside its scope.
+
+Released under the [MIT License](LICENSE). Dependencies are listed in
+[THIRD_PARTY.md](THIRD_PARTY.md).

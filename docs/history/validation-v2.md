@@ -1,7 +1,7 @@
 # V2 implementation and experiment status
 
 Historical record. V4 replaced the runners named here (`tools/experiments.py`,
-`tools/report_v2.py` and others) and the [v4 guide](validation-v4.md) is current. They
+`tools/report_v2.py` and others) and the [v4 guide](../validation-v4.md) is current. They
 remain in Git history; the v2 notebook embeds its own copies and still runs.
 `tools/functional.py`, `tools/analyze_functional.py` and `tools/summarize_trials.py` stay
 because `tools/visualize_v3.py` imports them.
@@ -10,11 +10,10 @@ V2 retains the original full design scope: Direct/Shared/SAT64, two candidate
 return paths, Stream 1/2, E1–E7, frozen B0–B4 comparisons, capacity boundaries,
 three independent sessions on the same GPU model, raw evidence, plots and a
 10-slide presentation. **Experiment preparation and collected evidence are separate
-statuses. The implementation and execution workflow are prepared for the user to
-run in their GPU environment. Device checks and measurements happen during that
-run; their absence locally does not mean the preparation task is incomplete.**
+statuses. The implementation and execution workflow are prepared for a GPU
+environment. Device checks and measurements happen during that run.**
 
-## First run to bring back
+## First pilot run
 
 Upload only `notebooks/radar_stream_validation_v2.ipynb` to the GPU environment.
 In its settings cell use:
@@ -29,8 +28,7 @@ SESSION_ID = "v2-pilot-01"
 DOWNLOAD_RESULTS = True
 ```
 
-Run all cells and save `radar-stream-validation-v2-evidence.zip`. Bring back this
-ZIP for the next analysis. It contains E0 validation, E1/E2 functional inputs and
+Run all cells and save `radar-stream-validation-v2-evidence.zip`. It contains E0 validation, E1/E2 functional inputs and
 statistics, E3–E5 raw rounds, E6/E7 pilot replay/capacity records, selected B0–B4,
 `pilot/confirm-plan.json`, plots, sources, environment and checksums. The full pilot
 can take several hours and produces a large ZIP (functional inputs alone are
@@ -43,8 +41,7 @@ analysis; it is not the setup-completion flag.
 The default switches run correctness only. That ZIP is useful for initial GPU
 validation but does not contain the performance pilot. Confirmation is a later
 step: after reviewing the pilot ZIP, reuse its frozen plan on the same GPU model
-in independent sessions. One pilot ZIP is enough to return for the next review;
-three sessions do not need to be collected before bringing it back.
+in independent sessions.
 
 If a cell fails, save the executed notebook with its outputs and the printed
 workspace's `artifacts/notebook.log`, plus any existing `artifacts/pilot/` results.
@@ -132,7 +129,7 @@ python3 tools/validate_functional_cuda.py --functional results/functional \
 
 ## Remaining gates and limitations
 
-This workspace has no visible NVIDIA GPU. A temporary NVIDIA CUDA 13.0.88
+The development machine had no visible NVIDIA GPU. A temporary NVIDIA CUDA 13.0.88
 toolchain compiled and linked all CUDA targets for architecture 75 successfully.
 The device probe failed with `CUDA driver version is insufficient for CUDA runtime
 version`; device execution has not passed. CI also compiles CUDA without a device. A GPU build and passing `cuda_direct` and

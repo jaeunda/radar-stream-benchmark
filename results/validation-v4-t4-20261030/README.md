@@ -1,14 +1,14 @@
 # V4 Tesla T4 — CUDA performance and capacity evidence, 2026-10-30
 
-[English analysis](../../docs/analysis/v4-t4-20261030.md). One pilot runtime; confirmation remains open.
+[Analysis](../../docs/analysis/v4-t4-20261030.md). One pilot runtime; confirmation remains open.
 
-All 35 figure sets are preserved byte-for-byte in PNG and SVG, together with the 10 supplied PDFs, with original metadata. Summary tables, paired-round CSVs, correctness rows and capacity trial summaries accompany them. Large banks and per-frame cohorts are retained locally in the original supplied evidence.zip (582 MiB), not committed. See verification.json for archive SHA-256 and publication checks. Original checksums.json inventories the complete archive, including files outside this published subset.
+All 35 figure sets are preserved byte-for-byte in PNG and SVG, together with the 10 original PDFs, with original metadata. Summary tables, paired-round CSVs, correctness rows and capacity trial summaries accompany them. Large banks and per-frame cohorts are not published; they remain in the original evidence.zip (582 MiB). See verification.json for archive SHA-256 and publication checks. Original checksums.json inventories the complete archive, including files outside this published subset.
 
 ## Read the result
 
 ![Capacity through the five optimization stages](figures/fig10_ablation.png)
 
-B0–B3 support 304, 301, 295 and 255 streams; B4 supports 676. See the English analysis for timing boundaries and hypothesis criteria.
+B0–B3 support 304, 301, 295 and 255 streams; B4 supports 676. See the analysis for timing boundaries and hypothesis criteria.
 
 ![Latency and misses against their separate limits](figures/fig09_capacity.png)
 

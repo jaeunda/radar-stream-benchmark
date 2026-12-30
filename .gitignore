@@ -1,33 +1,23 @@
+# Build output and local environments
 /build/
-/.private/
-/.agents/
-/.codex/
-/.aws/
 /.venv/
 __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
+
+# Local inputs and raw run output; reviewed evidence is added selectively
 /data/*
 !/data/README.md
 /results/*
 !/results/README.md
+
+# Credentials
 .env
 .env.*
 *.pem
 *.key
-# Local source material and presentation artifacts, at any depth.
-*과제*
-*10장*
-*[Aa]ssignment*
-*[Cc]oursework*
-*[Hh]omework*
-*[Pp][Pp][Tt]*
-*[Ss]toryboard*
-*[Ss]lides*
-*[Pp]resentation*
-radar-stream-benchmark_design.md
-*.ppt
-*.pptx
-*.odp
+
+# Exported documents; the Korean v4 summary is published
 *.pdf
+*.pptx
 !/docs/analysis/v4-t4-20261030-report-ko.pdf

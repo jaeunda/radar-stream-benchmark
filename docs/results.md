@@ -15,7 +15,7 @@ presents the same pilot; the analysis governs where they differ.
 |---|---|
 | [V3 T4 analysis](analysis/v3-t4-20261030.md) | CUDA test passes and six visualization sets; no performance measurements in that run |
 | [V2 functional analysis](analysis/v2-functional-20261030.md) | 2,800 CPU functional frames, Pfa/Pd and quantization comparisons |
-| [V2 implementation](validation-v2.md) | Positive and threshold coverage added after the original empty-output tests |
+| [V2 implementation](history/validation-v2.md) | Positive and threshold coverage added after the original empty-output tests |
 | [Initial Colab analysis](analysis/colab-20261030.md) | 6,305 CPU output cells reproduced with zero mismatches; original CUDA coverage gap identified |
 
 Earlier reports retain the status at the time of their own runs. Their pending

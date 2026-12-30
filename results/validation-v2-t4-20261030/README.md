@@ -1,7 +1,6 @@
 # V2 Tesla T4 validation evidence — 2026-10-30
 
-Original user-supplied `radar-stream-validation-v2-evidence.zip`, preserved byte
-for byte from the Downloads folder. Run timestamp: 2026-10-30 12:39 UTC.
+Original `radar-stream-validation-v2-evidence.zip`, preserved byte for byte. Run timestamp: 2026-10-30 12:39 UTC.
 
 - [Original evidence ZIP](radar-stream-validation-v2-evidence.zip)
 - [ZIP SHA-256](radar-stream-validation-v2-evidence.zip.sha256)
@@ -11,7 +10,7 @@ for byte from the Downloads folder. Run timestamp: 2026-10-30 12:39 UTC.
 Validity checks passed: ZIP CRC and all 11 payload checksums, all 61 archived
 source hashes, source-tree identity, all 28 overlay files against the importing
 checkout, manifest cross-references, and independent recomputation of all 6,305
-saved scene cells and the ordered candidate list. Supplied CTest logs record
+saved scene cells and the ordered candidate list. Recorded CTest logs record
 8/8 passing tests, including `cuda_direct` and `cuda_pipeline`, on Tesla T4.
 GPU tests were not rerun locally; executable hashes are recorded in the ZIP but
 the executables themselves are not included.

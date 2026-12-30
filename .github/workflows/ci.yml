@@ -1,10 +1,12 @@
 name: Reference contracts
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   cpu:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Configure
         run: cmake --preset cpu-release
       - name: Build
@@ -26,9 +28,9 @@ jobs:
       - name: V3 standalone visualization and final ZIP
         run: MPLBACKEND=Agg MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-report/bin/python tools/run_notebook.py --notebook notebooks/radar_stream_validation_v3.ipynb --cuda-mode cpu
   v4-rehearsal:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Fixture backend build and tests
         run: |
           cmake --preset fixture-release
@@ -40,9 +42,9 @@ jobs:
           /tmp/rsb-v4/bin/pip install 'numpy>=1.26,<3' 'pandas>=2.2,<4' 'matplotlib>=3.8,<4' 'python-pptx>=1,<2'
           MPLBACKEND=Agg MPLCONFIGDIR=/tmp/rsb-matplotlib /tmp/rsb-v4/bin/python tools/rehearse.py
   cuda-compile:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Install pinned CUDA compiler without a device
         run: |
           python3 -m venv /tmp/rsb-cuda

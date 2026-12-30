@@ -11,12 +11,13 @@ the history of earlier experiments; they are not alternative current source tree
 | `tests/` | Reference, replay, backend, analysis and notebook contracts | Run via CTest; v3 visualization has a separate Python check |
 | `tools/` | Campaign orchestration, analysis, audits and artifact generators | Current v4 modules are listed in the notebook generator's `INCLUDE` manifest |
 | `notebooks/` | Portable execution snapshots | v1–v3 are historical; regenerate v4 after changing embedded experiment files |
+| `docs/` | Current design, protocol and execution guides | Describe v4 only |
+| `docs/history/` | v1–v3 workflows and status records | Preserve; do not update to current behavior |
 | `docs/analysis/` | Versioned interpretation of recorded evidence | State the run's scope and keep figures beside their interpretation |
 | `docs/assets/diagrams/` | Generated conceptual diagrams | Rebuild with `tools/make_diagrams.py` |
 | `docs/assets/results/` | README presentation of measured results | Rebuild the hero with `python3 tools/make_readme_hero.py` |
 | `results/validation-v*/` | Selected published evidence | Preserve original bytes; link interpretation from the adjacent README |
 | `data/`, `build/` | Local inputs and build output | Generated content is ignored |
-| `.private/` | Local Korean reports and presentation specifications | Ignored; never force-add to public history. The published Korean v4 PDF in `docs/analysis/` is the one named exception in `.gitignore` |
 
 ## Source and evidence boundaries
 
@@ -55,7 +56,8 @@ CI defines these checks in `.github/workflows/ci.yml`.
 
 When an embedded experiment file changes, run
 `python3 tools/make_validation_v4_notebook.py` before CTest: the contracts test checks
-that the saved notebook matches its generator. Documentation-only and README-hero
+that the saved notebook matches its generator. The embedded archive is compared by content,
+so a different zlib build does not cause a mismatch. Documentation-only and README-hero
 changes do not require regenerating the notebook. Preserve v1–v3 snapshots.
 
 CUDA compilation and host-only tests can run without a GPU using an explicit

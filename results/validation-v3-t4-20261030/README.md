@@ -1,7 +1,6 @@
 # V3 Tesla T4 evidence — 2026-10-30
 
-Original user-supplied `radar-stream-validation-v3-evidence.zip`, copied byte for
-byte from Downloads. Execution: 2026-10-30 13:04:14–13:04:53 UTC
+Original `radar-stream-validation-v3-evidence.zip`, preserved byte for byte. Execution: 2026-10-30 13:04:14–13:04:53 UTC
 (22:04:14–22:04:53 KST), Tesla T4, CUDA 13.0.88.
 
 - [Original evidence ZIP](radar-stream-validation-v3-evidence.zip)
@@ -14,7 +13,7 @@ Verification passed: archive CRC, all 38 payload checksums, all 61 source-file
 hashes, source-tree identity, all 28 overlay files against the importing checkout,
 and the visualization script and v2 notebook identities. Independent direct-window
 recomputation agrees on every training sum and flag across 6,305 saved cells
-(4,505 valid CUTs), with zero candidates and zero mismatches. Supplied logs record
+(4,505 valid CUTs), with zero candidates and zero mismatches. The saved logs record
 8/8 passing CTest suites, including `cuda_direct` and `cuda_pipeline`.
 
 All six figure sets contain PNG, SVG, plotted data and metadata. The checker
@@ -37,7 +36,7 @@ without modification; rerunning the checker also verifies those copies.
 This is a successful **default correctness and visualization run**. Functional
 E1/E2, functional CUDA replay, pilot and confirmation outputs are absent;
 `performance_valid=false`. It supplies no Pfa/Pd estimates, GPU timing, capacity,
-or performance-hypothesis verdict. GPU tests were inspected from supplied logs,
+or performance-hypothesis verdict. GPU tests were inspected from saved logs,
 not rerun locally. The ZIP records executable hashes but does not include the
 executables. The six figures describe conceptual geometry, recorded test outcomes
 and CPU smoke data; the attached T4 metadata does not make the CPU maps GPU maps.

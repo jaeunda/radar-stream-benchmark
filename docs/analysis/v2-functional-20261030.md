@@ -32,13 +32,14 @@ that population Pd equals exactly zero/one. The analysis reports Wilson interval
 alongside the frame bootstrap, whose empirical intervals collapse at 0/200 and
 200/200.
 
-Local raw evidence is in `results/v2-functional-20261030/` (about 1.8 GiB):
+Raw evidence (about 1.8 GiB) is not published. The local `results/v2-functional-20261030/` holds
 `frames.csv`, `summary.json`, `analysis.json`, `manifest.json`, all input bytes,
 and `provenance/` with the matching executable and source. Input hashes are stored
 per frame. Figures and a ten-page HTML evidence presentation are generated in
 `results/v2-report-20261030-r2/`. GPU pages explicitly retain pending findings.
 
-Regenerate analysis and figures:
+Given that raw evidence, analysis and figures were regenerated as follows.
+`tools/report_v2.py` is available only in Git history:
 
 ```bash
 python3 tools/analyze_functional.py results/v2-functional-20261030 \
