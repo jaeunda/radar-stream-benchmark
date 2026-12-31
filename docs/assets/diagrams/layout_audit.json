@@ -6,7 +6,7 @@
     "Text stays inside its container with padding",
     "No text bounding boxes overlap"
   ],
-  "generator_sha256": "a8350621161ac52fc2e92455acf7781423d4ae1bc4f33e1e8338ae7e460e90f7",
+  "generator_sha256": "2491c3e82cc69628bdafdb5a402e0b308d04b382d60ff92bffc98e922d63d87e",
   "diagrams": [
     {
       "name": "pipeline",
@@ -17,8 +17,8 @@
       "text_overlap_count": 0,
       "minimum_clearance_px": 15.9,
       "export_sha256": {
-        "png": "1e83499014522b8c9fafd29ce831ad7b72dd32ff3f1e36f5fd2fb0a064890082",
-        "svg": "5a7eb6d1a46bb689508ac11fcee2cd623662184d96b2c9e61a423624ba47d312"
+        "png": "2d515d947fc08952692730d9e91bdd70040162f94fd7b187060b710ca614569d",
+        "svg": "608942ceabb05f59b9b12bbe8d41dd103047b6c1fbf49de4bedeeca293b116b5"
       }
     },
     {

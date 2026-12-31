@@ -102,7 +102,7 @@ class Diagram:
 
 def pipeline():
     d=Diagram('pipeline',680,'One detection contract, independent optimization choices',
-              'Planned comparison · prepared power map → identical ordered candidates on the host')
+              'Prepared power map → identical ordered candidates on the host')
     d.panel((40,285,260,150),'INPUT','Power map','uint16 · row-major')
     methods=[(145,'Global Direct','Read each window',DIRECT),
              (300,'Shared Tile','Reuse a loaded halo',SHARED),
@@ -117,7 +117,7 @@ def pipeline():
         d.arrow([(1030,360),(1070,360),(1070,y+72.5),(1110,y+72.5)])
         d.arrow([(1445,y+72.5),(1482,y+72.5),(1482,360),(1520,360)])
     d.panel((1520,285,240,150),'OUTPUT','Host list','Ascending indices')
-    d.text(40,632,'Current correctness paths: CPU reference and optional CUDA Direct. Other paths remain planned.',13,
+    d.text(40,632,'Every path is checked against the CPU reference: exact sums, flags and ordered candidate lists.',13,
            color=MUTED,align='left')
     return d.save()
 
